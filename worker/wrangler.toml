@@ -1,15 +1,21 @@
-name = "itachi-admire"
-main = "src/index.js"
-compatibility_date = "2025-01-01"
-
-[[durable_objects.bindings]]
-name = "REGISTRY"
-class_name = "Registry"
-
-[[durable_objects.bindings]]
-name = "DEVICE_ROOM"
-class_name = "DeviceRoom"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Registry", "DeviceRoom"]
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "itachi-admire",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2025-01-01",
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "REGISTRY", "class_name": "Registry" },
+      { "name": "DEVICE_ROOM", "class_name": "DeviceRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Registry", "DeviceRoom"] }
+  ],
+  "assets": {
+    "directory": "."
+  }
+}
