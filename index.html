@@ -39,11 +39,11 @@
   .device-picker{
     display:flex;align-items:center;gap:8px;flex:0 0 auto;
     padding:6px 10px;border-radius:11px;background:var(--card);
-    border:1px solid var(--border);cursor:pointer;max-width:170px;
+    border:1px solid var(--border);cursor:pointer;max-width:175px;
   }
   .device-picker:active{background:var(--card2)}
   .dp-info{display:flex;flex-direction:column;line-height:1.15;min-width:0;align-items:flex-end}
-  .dp-name{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+  .dp-name{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:125px}
   .dp-status{font-size:10px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:1px}
   .dp-status .dot{width:6px;height:6px;border-radius:50%;background:var(--muted)}
   .dp-status.on{color:var(--green)} .dp-status.on .dot{background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
@@ -83,39 +83,51 @@
     margin:12px;padding:16px;border-radius:var(--radius);background:var(--card);
     border:1px solid var(--border);
   }
-  .profile-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .profile-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .profile-head-left{display:flex;align-items:center;gap:8px}
   .profile-head svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2}
   .profile-head h3{font-size:14px;font-weight:700}
+  .wp-tag{font-size:11px;color:var(--muted)}
+
   .profile-body{display:flex;gap:14px}
   .profile-avatar{
-    width:92px;height:92px;border-radius:14px;background:#1e242d;flex:0 0 auto;position:relative;
+    width:96px;height:124px;border-radius:14px;background:#1e242d;flex:0 0 auto;position:relative;
     overflow:hidden;display:flex;align-items:center;justify-content:center;
     font-size:32px;font-weight:800;color:var(--blue);border:1px solid var(--border);
   }
-  .profile-avatar img{width:100%;height:100%;object-fit:cover}
+  .profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
   .profile-avatar .edit{
-    position:absolute;bottom:6px;right:6px;width:26px;height:26px;border-radius:50%;
-    background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;
+    position:absolute;bottom:6px;right:6px;width:28px;height:28px;border-radius:50%;
+    background:rgba(15,23,42,.88);border:1px solid rgba(255,255,255,.22);
+    display:flex;align-items:center;justify-content:center;z-index:2;
   }
-  .profile-avatar .edit svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2}
-  .profile-rows{flex:1;display:flex;flex-direction:column;gap:9px}
-  .prow{display:flex;justify-content:space-between;font-size:13px}
+  .profile-avatar .edit:active{transform:scale(.92);background:var(--blue)}
+  .profile-avatar .edit svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+  .profile-rows{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .prow{display:flex;justify-content:space-between;gap:8px;font-size:13px}
   .prow .k{color:var(--muted)}
-  .prow .v{font-weight:600}
+  .prow .v{font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .battery-bar{height:5px;border-radius:3px;background:#1e242d;margin-top:12px;overflow:hidden}
   .battery-fill{height:100%;border-radius:3px;background:var(--green);transition:width .3s}
   .battery-fill.low{background:var(--red)}
   .battery-fill.mid{background:var(--yellow)}
 
-  .slider-row{display:flex;align-items:center;gap:12px;margin-top:14px}
-  .slider-row svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;flex:0 0 auto}
-  .slider{
-    flex:1;height:34px;border-radius:10px;background:#0c0f14;position:relative;
-    overflow:hidden;cursor:pointer;border:1px solid var(--border);
+  /* BRIGHTNESS & VOLUME CONTROLS */
+  .slider-row{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .slider-row .icon-s{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2;flex:0 0 auto}
+  .step-btn{
+    width:30px;height:30px;border-radius:8px;background:var(--card2);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex:0 0 auto;
   }
-  .slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .1s}
+  .step-btn:active{background:var(--blue);border-color:var(--blue)}
+  .slider{
+    flex:1;height:32px;border-radius:10px;background:#0c0f14;position:relative;
+    overflow:hidden;cursor:pointer;border:1px solid var(--border);touch-action:none;
+  }
+  .slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .12s}
   .slider.bright .fill{background:var(--yellow)}
   .slider.vol .fill{background:var(--blue)}
+  .slider-pct{width:38px;text-align:right;font-size:11.5px;font-weight:700;color:var(--muted);flex:0 0 auto}
 
   /* TILE GRID */
   .tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px}
@@ -125,6 +137,7 @@
     gap:7px;cursor:pointer;transition:.15s;
   }
   .tile:active{transform:scale(.95);background:var(--card2)}
+  .tile.active-state{border-color:var(--yellow);background:#1f1c10}
   .tile svg{width:24px;height:24px;stroke:var(--text);fill:none;stroke-width:2}
   .tile .lbl{font-size:10px;color:var(--muted);font-weight:600;text-align:center;line-height:1.15;padding:0 3px}
   .tile.green svg{stroke:var(--green)}
@@ -222,15 +235,15 @@
   .usage-info .p{font-size:11px;color:var(--muted)}
   .usage-time{font-size:14px;font-weight:700;color:var(--blue);flex:0 0 auto}
 
-  /* VIEWERS */
+  /* FULL-SCREEN VIEWERS */
   .viewer{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
   .viewer.on{display:flex}
   .viewer-frame{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-  .viewer-frame img{max-width:100%;max-height:100%;object-fit:contain}
+  .viewer-frame img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .15s}
   .viewer-top{
     position:absolute;top:0;left:0;right:0;padding:14px 16px;z-index:2;
     display:flex;justify-content:space-between;align-items:center;
-    background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);
+    background:linear-gradient(180deg,rgba(0,0,0,.85),transparent);
   }
   .viewer-top .vb{width:38px;height:38px;border-radius:50%;background:rgba(20,22,28,.85);display:flex;align-items:center;justify-content:center}
   .viewer-top .vb svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
@@ -249,7 +262,7 @@
   .vnc-btn.on{background:#1a3a24;color:var(--green)}
   .vnc-btn.muted{background:var(--red);color:#fff}
 
-  .audio-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+  .audio-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}
   .audio-ring{
     width:180px;height:180px;border-radius:50%;background:#151a21;
     display:flex;align-items:center;justify-content:center;position:relative;
@@ -305,13 +318,13 @@
   .empty h3{color:var(--text);font-size:15px;font-weight:600;margin-bottom:6px}
   .empty p{font-size:13px;max-width:280px;margin:0 auto;line-height:1.5}
 
-  /* TOAST */
+  /* POPUP / TOAST */
   .toast{
     position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);
-    background:#20262f;color:var(--text);padding:11px 18px;border-radius:24px;
-    font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;
-    z-index:200;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:90%;
-    border:1px solid var(--border);
+    background:#1b2230;color:var(--text);padding:12px 20px;border-radius:24px;
+    font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;
+    z-index:300;box-shadow:0 8px 28px rgba(0,0,0,.65);max-width:90%;
+    border:1px solid var(--blue);text-align:center;
   }
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -320,6 +333,9 @@
 </style>
 </head>
 <body>
+
+<!-- Hidden wallpaper file picker -->
+<input type="file" id="wallpaperPicker" accept="image/*" style="display:none">
 
 <!-- DEVICE MENU (dropdown) -->
 <div id="deviceMenu" class="device-menu">
@@ -356,7 +372,7 @@
   </div>
 </div>
 
-<!-- SUB PAGE -->
+<!-- SUB PAGE (FULL SCREEN FEATURE VIEW) -->
 <div id="subPage" class="wrap hidden">
   <div class="topbar">
     <div class="back" onclick="closeSub()">
@@ -368,10 +384,35 @@
   <div id="subBody"></div>
 </div>
 
-<!-- VNC VIEWER -->
+<!-- FULL-SCREEN LIVE CAMERA VIEW -->
+<div id="camView" class="viewer">
+  <div class="viewer-top">
+    <div class="vb" onclick="closeCam()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="vt" id="camTitle">Live Camera</div>
+    <div style="width:38px"></div>
+  </div>
+  <div class="viewer-frame" id="camFrame"><div class="spinner" style="border-top-color:#fff"></div></div>
+  <div class="viewer-ctrl">
+    <div class="vnc-btn green" onclick="switchCamSide('front')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2"/></svg>
+      <span>Front</span>
+    </div>
+    <div class="vnc-btn blue" onclick="switchCamSide('back')">
+      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="6" r="1"/></svg>
+      <span>Back</span>
+    </div>
+    <div class="vnc-btn red" onclick="closeCam()">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <span>Stop</span>
+    </div>
+  </div>
+</div>
+
+<!-- VNC / SCREEN LIVE VIEWER -->
 <div id="vncView" class="viewer">
   <div class="viewer-top">
     <div class="vb" onclick="closeVNC()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="vt">Screen Live (VNC)</div>
     <div class="vb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg></div>
   </div>
   <div class="viewer-frame" id="vncFrame"><div class="spinner" style="border-top-color:#fff"></div></div>
@@ -395,10 +436,11 @@
   </div>
 </div>
 
-<!-- LIVE AUDIO -->
+<!-- LIVE AUDIO FULL SCREEN -->
 <div id="audioView" class="viewer">
   <div class="viewer-top">
     <div class="vb" onclick="closeAudio()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="vt">Live Microphone</div>
     <div class="vb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg></div>
   </div>
   <div class="audio-center">
@@ -406,7 +448,8 @@
       <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
     </div>
     <div class="waveform" id="waveform"></div>
-    <div class="live-tag">* LIVE</div>
+    <div class="live-tag" id="audioLiveTag">* LIVE MIC</div>
+    <audio id="micStreamPlayer" controls autoplay style="display:none;width:100%;max-width:300px"></audio>
   </div>
   <div class="viewer-ctrl">
     <div class="vnc-btn" id="audioMuteBtn" onclick="toggleAudioMute()">
@@ -424,7 +467,7 @@
   </div>
 </div>
 
-<!-- GHOST PHOTO -->
+<!-- GHOST PHOTO FULL SCREEN -->
 <div id="ghostView" class="viewer">
   <div class="viewer-top">
     <div class="vb" onclick="closeGhost()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
@@ -461,15 +504,19 @@ const WS_BASE  = API_BASE.replace(/^http/, "ws");
 let state = {
   devices: [], currentDevice: null, currentDeviceId: null,
   currentTab: 'monitor', ws: null,
+  camDeviceId: null, camSide: 'front',
   vncDeviceId: null, audioDeviceId: null, ghostDeviceId: null, ghostSide: 'back', ghostRotation: 0,
   audioMuted: false, vncMuted: false,
+  torchOn: false,
+  brightnessPct: 50,
+  volumePct: 50,
   galleryKind: 'photo',
 };
 
 const $ = id => document.getElementById(id);
 function show(id){ $(id).classList.remove('hidden'); }
 function hide(id){ $(id).classList.add('hidden'); }
-function toast(msg, ms=2200){
+function toast(msg, ms=2400){
   const t = $('toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(window._toastT); window._toastT = setTimeout(()=>t.classList.remove('on'), ms);
 }
@@ -484,10 +531,30 @@ async function api(path, opts={}){
   return data;
 }
 
+function getWallpaperSrc(d){
+  if(!d) return '';
+  if(d.wallpaper_url) return d.wallpaper_url;
+  if(d.wallpaper_b64){
+    return d.wallpaper_b64.startsWith('data:') ? d.wallpaper_b64 : 'data:image/jpeg;base64,' + d.wallpaper_b64;
+  }
+  if(d.avatar_url) return d.avatar_url;
+  return '';
+}
+
+function applyDeviceStatePatch(patch){
+  if(!patch) return;
+  if(typeof patch.brightness === 'number') state.brightnessPct = Math.max(0, Math.min(100, patch.brightness));
+  if(typeof patch.volume === 'number') state.volumePct = Math.max(0, Math.min(100, patch.volume));
+  if(typeof patch.torch_on === 'boolean') state.torchOn = patch.torch_on;
+  if(state.currentDevice){
+    state.currentDevice = { ...state.currentDevice, ...patch };
+  }
+}
+
 /* ─── DEVICE PICKER ─────────────────────────────────────── */
 function updateDevicePicker(){
   const d = state.currentDevice;
-  $('dpName').textContent = d ? (d.model || d.device_uid || 'Device') : 'No device';
+  $('dpName').textContent = d ? (d.device_name || d.model || d.device_uid || 'Device') : 'No device';
   const online = d && d.status === 'online';
   $('dpStatus').className = 'dp-status ' + (online ? 'on' : 'off');
   $('dpStatusTxt').textContent = online ? 'Online' : 'Offline';
@@ -501,13 +568,14 @@ function renderDeviceMenu(){
   list.innerHTML = '';
   state.devices.forEach(d => {
     const online = d.status === 'online';
-    const initial = (d.model || d.device_uid || '?').slice(0,1).toUpperCase();
+    const initial = (d.device_name || d.model || d.device_uid || '?').slice(0,1).toUpperCase();
+    const wp = getWallpaperSrc(d);
     const item = document.createElement('div');
     item.className = 'dm-item';
     item.innerHTML = `
-      <div class="dm-avatar">${d.avatar_url ? `<img src="${d.avatar_url}">` : initial}</div>
+      <div class="dm-avatar">${wp ? `<img src="${wp}">` : initial}</div>
       <div style="min-width:0;flex:1">
-        <div class="dm-n">${d.model || d.device_uid || 'Unknown'}</div>
+        <div class="dm-n">${d.device_name || d.model || d.device_uid || 'Unknown'}</div>
         <div class="dm-m">${online ? 'Online' : 'Offline'}${d.battery!=null ? ' · ' + d.battery + '%' : ''}</div>
       </div>
       <div class="dm-dot ${online ? 'on' : ''}"></div>`;
@@ -530,8 +598,13 @@ async function loadDevices(){
     if(state.currentDevice){
       const fresh = list.find(x => x.id === state.currentDevice.id);
       if(fresh){
-        state.currentDevice = { ...state.currentDevice, ...fresh };
+        const prevWp = getWallpaperSrc(state.currentDevice);
+        applyDeviceStatePatch(fresh);
         updateDevicePicker();
+        const nextWp = getWallpaperSrc(state.currentDevice);
+        if(prevWp !== nextWp || state.currentDevice.status !== fresh.status){
+          renderDetail();
+        }
       }
     }
   } catch(e){ /* ignore */ }
@@ -541,7 +614,9 @@ async function loadDevices(){
 function selectDevice(id){
   const d = state.devices.find(x => x.id === id);
   if(!d) return;
-  state.currentDevice = d; state.currentTab = 'monitor';
+  state.currentDevice = { ...d };
+  applyDeviceStatePatch(d);
+  state.currentTab = 'monitor';
   $('deviceMenu').classList.remove('on');
   updateDevicePicker(); updateTabs(); renderDetail(); connectWS(id);
 }
@@ -552,6 +627,70 @@ document.querySelectorAll('#detailTabs .tab').forEach(t => {
 function updateTabs(){
   document.querySelectorAll('#detailTabs .tab').forEach(t =>
     t.classList.toggle('on', t.dataset.tab === state.currentTab));
+}
+
+/* ─── WALLPAPER PICKER HANDLER ──────────────────────────── */
+$('wallpaperPicker').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  if(!state.currentDevice){
+    toast('No device connected');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = String(reader.result || '');
+    const base64Part = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+    state.currentDevice.wallpaper_b64 = dataUrl;
+    state.currentDevice.wallpaper_url = dataUrl;
+    renderDetail();
+    sendCommand(state.currentDevice.id, 'set_wallpaper', {
+      wallpaper_b64: base64Part,
+      data_url: dataUrl,
+      mime: file.type || 'image/jpeg'
+    });
+    toast('Wallpaper sent to device');
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+});
+
+function openWallpaperPicker(ev){
+  if(ev) ev.stopPropagation();
+  if(!state.currentDevice){
+    toast('No device connected');
+    return;
+  }
+  $('wallpaperPicker').click();
+}
+
+/* ─── BRIGHTNESS & VOLUME HELPERS ───────────────────────── */
+function setLevel(kind, newVal){
+  const clamped = Math.max(0, Math.min(100, Math.round(newVal)));
+  if(kind === 'brightness'){
+    state.brightnessPct = clamped;
+    const fill = document.querySelector('.slider.bright .fill');
+    const lbl = $('brightPct');
+    if(fill) fill.style.width = clamped + '%';
+    if(lbl) lbl.textContent = clamped + '%';
+  } else {
+    state.volumePct = clamped;
+    const fill = document.querySelector('.slider.vol .fill');
+    const lbl = $('volPct');
+    if(fill) fill.style.width = clamped + '%';
+    if(lbl) lbl.textContent = clamped + '%';
+  }
+  if(!state.currentDevice){
+    toast('No device connected');
+    return;
+  }
+  sendCommand(state.currentDevice.id, kind, { value: clamped });
+}
+
+function stepLevel(kind, delta){
+  const cur = kind === 'brightness' ? state.brightnessPct : state.volumePct;
+  setLevel(kind, cur + delta);
 }
 
 /* ─── RENDER DASHBOARD ──────────────────────────────────── */
@@ -568,16 +707,23 @@ function renderDetail(){
   const card = document.createElement('div'); card.className = 'card';
   const battery = d ? d.battery : null;
   const batClass = battery == null ? '' : battery < 20 ? 'low' : battery < 50 ? 'mid' : '';
-  const initial = d ? (d.model || d.device_uid || '?').slice(0,1).toUpperCase() : '—';
+  const initial = d ? (d.device_name || d.model || d.device_uid || '?').slice(0,1).toUpperCase() : '—';
+  const wpSrc = getWallpaperSrc(d);
+
   card.innerHTML = `
     <div class="profile-head">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <h3>Device Profile</h3>
+      <div class="profile-head-left">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <h3>Device Profile</h3>
+      </div>
+      <div class="wp-tag">${wpSrc ? 'Wallpaper synced' : 'Tap pencil for wallpaper'}</div>
     </div>
     <div class="profile-body">
-      <div class="profile-avatar">
-        ${d && d.avatar_url ? `<img src="${d.avatar_url}">` : initial}
-        <div class="edit"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <div class="profile-avatar" title="Change device wallpaper">
+        ${wpSrc ? `<img id="profileWallpaperImg" src="${wpSrc}" alt="Wallpaper">` : `<span id="profileInitial">${initial}</span>`}
+        <button type="button" class="edit" onclick="openWallpaperPicker(event)" aria-label="Change Wallpaper">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
       </div>
       <div class="profile-rows">
         <div class="prow"><span class="k">Model</span><span class="v">${d && d.model ? d.model : '—'}</span></div>
@@ -588,13 +734,21 @@ function renderDetail(){
       </div>
     </div>
     <div class="battery-bar"><div class="battery-fill ${batClass}" style="width:${battery||0}%"></div></div>
+
     <div class="slider-row">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
-      <div class="slider bright" data-kind="brightness"><div class="fill" style="width:0%"></div></div>
+      <svg class="icon-s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      <button type="button" class="step-btn" onclick="stepLevel('brightness', -10)">−</button>
+      <div class="slider bright" data-kind="brightness"><div class="fill" style="width:${state.brightnessPct}%"></div></div>
+      <button type="button" class="step-btn" onclick="stepLevel('brightness', 10)">+</button>
+      <div class="slider-pct" id="brightPct">${state.brightnessPct}%</div>
     </div>
+
     <div class="slider-row">
-      <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      <div class="slider vol" data-kind="volume"><div class="fill" style="width:0%"></div></div>
+      <svg class="icon-s" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <button type="button" class="step-btn" onclick="stepLevel('volume', -10)">−</button>
+      <div class="slider vol" data-kind="volume"><div class="fill" style="width:${state.volumePct}%"></div></div>
+      <button type="button" class="step-btn" onclick="stepLevel('volume', 10)">+</button>
+      <div class="slider-pct" id="volPct">${state.volumePct}%</div>
     </div>
   `;
   body.appendChild(card);
@@ -602,27 +756,31 @@ function renderDetail(){
   const grid = document.createElement('div'); grid.className = 'tile-grid';
   tilesForTab(state.currentTab).forEach(t => {
     const el = document.createElement('div');
-    el.className = 'tile ' + (t.color || '');
-    el.innerHTML = `<svg viewBox="0 0 24 24">${t.icon}</svg><div class="lbl">${t.label}</div>`;
+    const isTorchActive = t.action === 'flashlight' && state.torchOn;
+    el.className = 'tile ' + (t.color || '') + (isTorchActive ? ' active-state' : '');
+    el.innerHTML = `<svg viewBox="0 0 24 24">${t.icon}</svg><div class="lbl">${isTorchActive ? 'Torch ON' : t.label}</div>`;
     el.onclick = () => handleTile(t.action, d);
     grid.appendChild(el);
   });
   body.appendChild(grid);
 
   body.querySelectorAll('.slider').forEach(sl => {
-    sl.onclick = (ev) => {
-      if(!state.currentDevice){ toast('No device connected'); return; }
+    const updateFromClientX = (clientX) => {
       const r = sl.getBoundingClientRect();
-      const pct = Math.round(((ev.clientX - r.left) / r.width) * 100);
-      sl.querySelector('.fill').style.width = pct + '%';
-      sendCommand(state.currentDevice.id, sl.dataset.kind, {value: pct});
+      const pct = Math.max(0, Math.min(100, Math.round(((clientX - r.left) / Math.max(r.width, 1)) * 100)));
+      setLevel(sl.dataset.kind, pct);
     };
+    sl.onclick = (ev) => updateFromClientX(ev.clientX);
+    let dragging = false;
+    sl.addEventListener('pointerdown', (ev) => { dragging = true; sl.setPointerCapture(ev.pointerId); updateFromClientX(ev.clientX); });
+    sl.addEventListener('pointermove', (ev) => { if(dragging) updateFromClientX(ev.clientX); });
+    sl.addEventListener('pointerup', () => { dragging = false; });
   });
 }
 
 function tilesForTab(tab){
   if(tab === 'monitor') return [
-    { label:'Live Camera', color:'green', action:'vnc', icon:'<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>' },
+    { label:'Live Camera', color:'green', action:'camera', icon:'<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>' },
     { label:'Live Audio',  color:'green', action:'audio', icon:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/>' },
     { label:'Ghost Photo', color:'green', action:'ghost', icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/>' },
     { label:'Screenshot',  color:'', action:'screenshot', icon:'<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="18" x2="15" y2="18"/>' },
@@ -653,7 +811,7 @@ function tilesForTab(tab){
     { label:'Files',       color:'', action:'files', icon:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
     { label:'Remote Lock', color:'red', action:'lock', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
     { label:'Remote Unlock', color:'', action:'unlock', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>' },
-    { label:'Flashlight',  color:'', action:'flashlight', icon:'<path d="M18 2H6l-2 6h16z"/><rect x="7" y="8" width="10" height="14" rx="1"/>' },
+    { label:'Flashlight',  color:'yellow', action:'flashlight', icon:'<path d="M18 2H6l-2 6h16z"/><rect x="7" y="8" width="10" height="14" rx="1"/>' },
     { label:'Airplane',    color:'', action:'airplane', icon:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' },
     { label:'Air Alarm',   color:'', action:'alarm', icon:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>' },
     { label:'Data Wipe',   color:'red', action:'wipe', icon:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' },
@@ -669,10 +827,11 @@ function tilesForTab(tab){
 function handleTile(action, d){
   if(!d){ toast('No device connected'); return; }
   switch(action){
+    case 'camera': openCam(d.id, 'front'); break;
     case 'vnc': openVNC(d.id); break;
     case 'audio': openAudio(d.id); break;
     case 'ghost': openGhost(d.id); break;
-    case 'screenshot': sendCommand(d.id, 'screenshot', {}); toast('Screenshot requested'); break;
+    case 'screenshot': sendCommand(d.id, 'screenshot', {}); openVNC(d.id); toast('Screenshot requested'); break;
     case 'messages': openSub('Messages', () => loadMessages(d.id)); break;
     case 'calls': openSub('Call Logs', () => loadCalls(d.id)); break;
     case 'contacts': openSub('Contacts', () => loadContacts(d.id)); break;
@@ -696,7 +855,13 @@ function handleTile(action, d){
     case 'micrec': openSub('Mic Recordings', () => emptySub('Mic Recordings', 'No recordings yet.')); break;
     case 'lock': sendCommand(d.id, 'remote_lock', {}); toast('Lock requested'); break;
     case 'unlock': sendCommand(d.id, 'remote_unlock', {}); toast('Unlock requested'); break;
-    case 'flashlight': sendCommand(d.id, 'flashlight_toggle', {}); toast('Flashlight toggled'); break;
+    case 'flashlight': {
+      state.torchOn = !state.torchOn;
+      sendCommand(d.id, state.torchOn ? 'flashlight_on' : 'flashlight_off', { enabled: state.torchOn });
+      renderDetail();
+      toast(state.torchOn ? 'Torch light on' : 'Torch light off');
+      break;
+    }
     case 'airplane': sendCommand(d.id, 'airplane_toggle', {}); toast('Airplane toggled'); break;
     case 'alarm': sendCommand(d.id, 'air_alarm', {}); toast('Alarm triggered'); break;
     case 'wipe': sendCommand(d.id, 'data_wipe', {}); toast('Data wipe requested'); break;
@@ -726,15 +891,37 @@ function connectWS(deviceId){
     state.ws.onmessage = (ev) => {
       let msg; try { msg = JSON.parse(ev.data); } catch(e){ return; }
       if(msg.type === 'frame'){
-        const img = $('vncFrame').querySelector('img');
-        const b64 = 'data:image/jpeg;base64,' + msg.jpeg_b64;
-        if(img) img.src = b64;
-        else $('vncFrame').innerHTML = `<img src="${b64}">`;
+        const b64 = 'data:image/jpeg;base64,' + (msg.jpeg_b64 || '');
+        if(msg.stream === 'camera' && state.camDeviceId){
+          const cImg = $('camFrame').querySelector('img');
+          if(cImg) cImg.src = b64;
+          else $('camFrame').innerHTML = `<img src="${b64}" alt="Live Camera">`;
+        } else if(msg.stream === 'ghost' && state.ghostDeviceId){
+          const gImg = $('ghostFrame').querySelector('img');
+          if(gImg) gImg.src = b64;
+          else $('ghostFrame').innerHTML = `<img src="${b64}" style="transform:rotate(${state.ghostRotation}deg)" alt="Ghost Photo">`;
+        } else {
+          const vImg = $('vncFrame').querySelector('img');
+          if(vImg) vImg.src = b64;
+          else $('vncFrame').innerHTML = `<img src="${b64}" alt="Screen Live">`;
+        }
+      } else if(msg.type === 'audio' && state.audioDeviceId && !state.audioMuted){
+        const rawB64 = msg.pcm_b64 || msg.audio_b64 || '';
+        if(rawB64){
+          const player = $('micStreamPlayer');
+          player.src = rawB64.startsWith('data:') ? rawB64 : 'data:audio/wav;base64,' + rawB64;
+          player.style.display = 'block';
+          player.play().catch(() => {});
+        }
       } else if(msg.type === 'snapshot' || msg.type === 'state'){
         if(state.currentDevice){
-          state.currentDevice = { ...state.currentDevice, ...msg.state };
+          const prevWp = getWallpaperSrc(state.currentDevice);
+          applyDeviceStatePatch(msg.state);
           updateDevicePicker();
-          renderDetail();
+          const nextWp = getWallpaperSrc(state.currentDevice);
+          if(prevWp !== nextWp || msg.type === 'snapshot'){
+            renderDetail();
+          }
         }
       }
     };
@@ -750,7 +937,29 @@ function disconnectWS(){
   if(state.ws){ try { state.ws.close(); } catch(e){} state.ws = null; }
 }
 
-/* ─── VNC ───────────────────────────────────────────────── */
+/* ─── FULL-SCREEN LIVE CAMERA ───────────────────────────── */
+function openCam(deviceId, side = 'front'){
+  if(!deviceId){ toast('No device connected'); return; }
+  state.camDeviceId = deviceId;
+  state.camSide = side;
+  $('camTitle').textContent = 'Live Camera (' + (side === 'front' ? 'Front' : 'Back') + ')';
+  $('camFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
+  show('camView');
+  sendCommand(deviceId, 'camera_start', { camera: side, stream: 'camera' });
+}
+function switchCamSide(side){
+  state.camSide = side;
+  $('camTitle').textContent = 'Live Camera (' + (side === 'front' ? 'Front' : 'Back') + ')';
+  $('camFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
+  if(state.camDeviceId) sendCommand(state.camDeviceId, 'camera_switch', { camera: side, stream: 'camera' });
+}
+function closeCam(){
+  if(state.camDeviceId) sendCommand(state.camDeviceId, 'camera_stop', { stream: 'camera' });
+  state.camDeviceId = null;
+  hide('camView');
+}
+
+/* ─── VNC / SCREEN LIVE ─────────────────────────────────── */
 function openVNC(deviceId){
   if(!deviceId){ toast('No device connected'); return; }
   state.vncDeviceId = deviceId; state.vncMuted = false;
@@ -758,10 +967,10 @@ function openVNC(deviceId){
   $('vncMute').classList.remove('muted');
   $('vncFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
   show('vncView');
-  sendCommand(deviceId, 'vnc_start', {});
+  sendCommand(deviceId, 'vnc_start', { stream: 'screen' });
 }
 function closeVNC(){
-  if(state.vncDeviceId) sendCommand(state.vncDeviceId, 'vnc_stop', {});
+  if(state.vncDeviceId) sendCommand(state.vncDeviceId, 'vnc_stop', { stream: 'screen' });
   state.vncDeviceId = null; hide('vncView');
 }
 function toggleVncMute(){
@@ -772,12 +981,13 @@ function toggleVncMute(){
 }
 function vncCmd(cmd){ if(state.vncDeviceId) sendCommand(state.vncDeviceId, 'vnc_' + cmd, {}); }
 
-/* ─── LIVE AUDIO ────────────────────────────────────────── */
+/* ─── LIVE AUDIO FULL SCREEN ────────────────────────────── */
 let audioWaveTimer = null;
 function openAudio(deviceId){
   if(!deviceId){ toast('No device connected'); return; }
   state.audioDeviceId = deviceId; state.audioMuted = false;
   $('audioMuteTxt').textContent = 'Mute';
+  $('audioLiveTag').textContent = '* LIVE MIC';
   $('audioRing').classList.remove('muted');
   $('waveform').classList.remove('muted');
   buildWaveform();
@@ -792,6 +1002,7 @@ function closeAudio(){
 function toggleAudioMute(){
   state.audioMuted = !state.audioMuted;
   $('audioMuteTxt').textContent = state.audioMuted ? 'Unmute' : 'Mute';
+  $('audioLiveTag').textContent = state.audioMuted ? 'MUTED' : '* LIVE MIC';
   $('audioRing').classList.toggle('muted', state.audioMuted);
   $('waveform').classList.toggle('muted', state.audioMuted);
   $('audioMuteBtn').classList.toggle('muted', state.audioMuted);
@@ -815,7 +1026,7 @@ function startAudioAnimation(){
 }
 function stopAudioAnimation(){ if(audioWaveTimer){ clearInterval(audioWaveTimer); audioWaveTimer = null; } }
 
-/* ─── GHOST PHOTO ───────────────────────────────────────── */
+/* ─── GHOST PHOTO FULL SCREEN ───────────────────────────── */
 function openGhost(deviceId){
   if(!deviceId){ toast('No device connected'); return; }
   state.ghostDeviceId = deviceId; state.ghostSide = 'back'; state.ghostRotation = 0;
@@ -824,7 +1035,7 @@ function openGhost(deviceId){
   $('ghostFrontBtn').classList.remove('green');
   $('ghostFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
   show('ghostView');
-  sendCommand(deviceId, 'ghost_photo', {camera: 'back'});
+  sendCommand(deviceId, 'ghost_photo', {camera: 'back', stream: 'ghost'});
 }
 function closeGhost(){ hide('ghostView'); state.ghostDeviceId = null; }
 function ghostCapture(side){
@@ -833,7 +1044,7 @@ function ghostCapture(side){
   $('ghostBackBtn').classList.toggle('green', side === 'back');
   $('ghostFrontBtn').classList.toggle('green', side === 'front');
   $('ghostFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
-  if(state.ghostDeviceId) sendCommand(state.ghostDeviceId, 'ghost_photo', {camera: side});
+  if(state.ghostDeviceId) sendCommand(state.ghostDeviceId, 'ghost_photo', {camera: side, stream: 'ghost'});
 }
 function ghostRotate(){
   state.ghostRotation = (state.ghostRotation + 90) % 360;
@@ -842,7 +1053,7 @@ function ghostRotate(){
 }
 function ghostRetake(){
   $('ghostFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
-  if(state.ghostDeviceId) sendCommand(state.ghostDeviceId, 'ghost_photo', {camera: state.ghostSide});
+  if(state.ghostDeviceId) sendCommand(state.ghostDeviceId, 'ghost_photo', {camera: state.ghostSide, stream: 'ghost'});
 }
 
 /* ─── SUB PAGE ──────────────────────────────────────────── */
