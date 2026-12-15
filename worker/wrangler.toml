@@ -1,1 +1,15 @@
+name = "itachi-admire"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
 
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "Registry"
+
+[[durable_objects.bindings]]
+name = "DEVICE_ROOM"
+class_name = "DeviceRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Registry", "DeviceRoom"]
