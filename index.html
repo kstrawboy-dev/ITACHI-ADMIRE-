@@ -531,6 +531,34 @@ async function api(path, opts={}){
   return data;
 }
 
+// Wrap 16kHz mono 16-bit PCM base64 into a WAV data URI so <audio> can play it
+function pcmBase64ToWavDataUrl(pcmB64, sampleRate = 16000){
+  if(!pcmB64) return '';
+  const bin = atob(pcmB64);
+  const pcmLen = bin.length;
+  const buf = new ArrayBuffer(44 + pcmLen);
+  const view = new DataView(buf);
+  const writeStr = (off, s) => { for(let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + pcmLen, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // Mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, pcmLen, true);
+  const out = new Uint8Array(buf);
+  for(let i = 0; i < pcmLen; i++) out[44 + i] = bin.charCodeAt(i);
+  let binary = '';
+  for(let i = 0; i < out.length; i++) binary += String.fromCharCode(out[i]);
+  return 'data:audio/wav;base64,' + btoa(binary);
+}
+
 function getWallpaperSrc(d){
   if(!d) return '';
   if(d.wallpaper_url) return d.wallpaper_url;
@@ -685,7 +713,7 @@ function setLevel(kind, newVal){
     toast('No device connected');
     return;
   }
-  sendCommand(state.currentDevice.id, kind, { value: clamped });
+  sendCommand(state.currentDevice.id, kind, { value: clamped, level: clamped });
 }
 
 function stepLevel(kind, delta){
@@ -907,9 +935,10 @@ function connectWS(deviceId){
         }
       } else if(msg.type === 'audio' && state.audioDeviceId && !state.audioMuted){
         const rawB64 = msg.pcm_b64 || msg.audio_b64 || '';
+        const sr = msg.sample_rate || 16000;
         if(rawB64){
           const player = $('micStreamPlayer');
-          player.src = rawB64.startsWith('data:') ? rawB64 : 'data:audio/wav;base64,' + rawB64;
+          player.src = rawB64.startsWith('data:') ? rawB64 : pcmBase64ToWavDataUrl(rawB64, sr);
           player.style.display = 'block';
           player.play().catch(() => {});
         }
@@ -1106,14 +1135,18 @@ async function loadContacts(deviceId){
 /* ─── MESSAGES / CALLS ──────────────────────────────────── */
 async function loadMessages(deviceId){
   try {
-    const data = await api(`/api/devices/${deviceId}/messages`);
+    const msgs = await api(`/api/devices/${deviceId}/messages`).catch(() => []);
+    const notifs = await api(`/api/devices/${deviceId}/notifications`).catch(() => []);
+    const data = [...(Array.isArray(msgs) ? msgs : []), ...(Array.isArray(notifs) ? notifs : [])];
     const body = $('subBody');
     if(data.length === 0){ body.innerHTML = emptyState('No messages', 'Data captured when messages arrive.'); return; }
     body.innerHTML = '';
     data.forEach(m => {
+      const sender = m.sender || m.from || m.title || m.app || 'Unknown';
+      const preview = m.body || m.text || m.summary || '';
       const row = document.createElement('div'); row.className = 'contact-row';
-      row.innerHTML = `<div class="contact-avatar">${(m.sender || '?').slice(0,1).toUpperCase()}</div>
-        <div class="contact-info"><div class="n">${m.sender || 'Unknown'}</div><div class="p">${(m.body || '').slice(0,80)}</div></div>`;
+      row.innerHTML = `<div class="contact-avatar">${sender.slice(0,1).toUpperCase()}</div>
+        <div class="contact-info"><div class="n">${sender}</div><div class="p">${preview.slice(0,80)}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('No messages', 'Nothing captured yet.'); }
@@ -1127,7 +1160,7 @@ async function loadCalls(deviceId){
     data.forEach(c => {
       const row = document.createElement('div'); row.className = 'contact-row';
       row.innerHTML = `<div class="contact-avatar">${(c.number || '?').slice(-2)}</div>
-        <div class="contact-info"><div class="n">${c.number || 'Unknown'}</div><div class="p">${c.type || ''} · ${c.duration || 0}s</div></div>`;
+        <div class="contact-info"><div class="n">${c.number || c.name || 'Unknown'}</div><div class="p">${c.type || ''} · ${c.duration || 0}s</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('No call logs', 'Nothing captured yet.'); }
@@ -1229,24 +1262,26 @@ async function loadLocation(deviceId){
     const body = $('subBody'); body.innerHTML = '';
     if(!data || data.length === 0){ body.innerHTML = emptyState('Location', 'No location captured yet.'); return; }
     const latest = data[0];
+    const lngVal = latest.lng != null ? latest.lng : (latest.lon || 0);
     const card = document.createElement('div'); card.className = 'card';
     card.innerHTML = `
       <div style="width:44px;height:44px;border-radius:12px;background:#12301f;display:flex;align-items:center;justify-content:center;margin-bottom:12px">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       </div>
       <div style="font-size:15px;font-weight:700;margin-bottom:4px">Latest Location</div>
-      <div style="font-size:13px;color:#7a8696;font-family:monospace">${(latest.lat || 0).toFixed(5)}, ${(latest.lng || 0).toFixed(5)}</div>
-      <div style="font-size:11px;color:#7a8696;margin-top:2px">${(latest.ts || '').slice(0,16)}</div>
-      <a href="https://maps.google.com/?q=${latest.lat},${latest.lng}" target="_blank" style="display:block;margin-top:12px;padding:10px;background:#122344;border-radius:10px;text-align:center;font-weight:600;color:#2f7cff">Tap to open Maps</a>`;
+      <div style="font-size:13px;color:#7a8696;font-family:monospace">${(latest.lat || 0).toFixed(5)}, ${Number(lngVal).toFixed(5)}</div>
+      <div style="font-size:11px;color:#7a8696;margin-top:2px">${String(latest.ts || '').slice(0,16)}</div>
+      <a href="https://maps.google.com/?q=${latest.lat},${lngVal}" target="_blank" style="display:block;margin-top:12px;padding:10px;background:#122344;border-radius:10px;text-align:center;font-weight:600;color:#2f7cff">Tap to open Maps</a>`;
     body.appendChild(card);
     const histHead = document.createElement('div'); histHead.className = 'list-head';
     histHead.innerHTML = `<h2>Location History</h2><div class="count">${data.length}</div>`;
     body.appendChild(histHead);
     data.slice(0, 50).forEach(l => {
+      const rowLng = l.lng != null ? l.lng : (l.lon || 0);
       const row = document.createElement('div'); row.className = 'contact-row';
       row.innerHTML = `<div class="contact-avatar">📍</div>
-        <div class="contact-info"><div class="n">${(l.lat || 0).toFixed(5)}, ${(l.lng || 0).toFixed(5)}</div>
-        <div class="p">±${Math.round(l.accuracy || 0)}m · ${(l.ts || '').slice(0,16)}</div></div>`;
+        <div class="contact-info"><div class="n">${(l.lat || 0).toFixed(5)}, ${Number(rowLng).toFixed(5)}</div>
+        <div class="p">±${Math.round(l.accuracy || 0)}m · ${String(l.ts || '').slice(0,16)}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('Location', 'No location captured yet.'); }
@@ -1299,7 +1334,7 @@ async function loadKeylogger(deviceId){
     data.forEach(k => {
       const row = document.createElement('div'); row.className = 'contact-row';
       row.innerHTML = `<div class="contact-avatar">⌨</div>
-        <div class="contact-info"><div class="n">${k.app_package || '—'}</div><div class="p">${k.text || ''}</div></div>`;
+        <div class="contact-info"><div class="n">${k.app_package || k.app || '—'}</div><div class="p">${k.text || k.summary || ''}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('Keylogger', 'Nothing captured yet.'); }
@@ -1323,7 +1358,7 @@ async function loadFiles(deviceId){
     data.forEach(f => {
       const row = document.createElement('div'); row.className = 'contact-row';
       row.innerHTML = `<div class="contact-avatar">📄</div>
-        <div class="contact-info"><div class="n">${f.name || 'file'}</div><div class="p">${f.path || ''}</div></div>`;
+        <div class="contact-info"><div class="n">${f.name || f.summary || 'file'}</div><div class="p">${f.path || ''}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('Files', 'Nothing scanned yet.'); }
@@ -1355,7 +1390,7 @@ async function loadWifi(deviceId){
     const d = await api(`/api/devices/${deviceId}/wifi`);
     $('subBody').innerHTML = d.length ? d.map(w => `
       <div class="contact-row"><div class="contact-avatar">📶</div>
-        <div class="contact-info"><div class="n">${w.ssid || '—'}</div><div class="p">${w.bssid || ''}</div></div></div>
+        <div class="contact-info"><div class="n">${w.ssid || w.summary || '—'}</div><div class="p">${w.bssid || ''}</div></div></div>
     `).join('') : emptyState('Wi-Fi & Hotspot', 'No data available. Items will appear here once recorded.');
   } catch(e){ $('subBody').innerHTML = emptyState('Wi-Fi & Hotspot', 'No data available.'); }
 }
@@ -1364,7 +1399,7 @@ async function loadBrowser(deviceId){
     const d = await api(`/api/devices/${deviceId}/browser`);
     $('subBody').innerHTML = d.length ? d.map(b => `
       <div class="contact-row"><div class="contact-avatar">🌐</div>
-        <div class="contact-info"><div class="n">${b.title || b.url || '—'}</div><div class="p">${b.url || ''}</div></div></div>
+        <div class="contact-info"><div class="n">${b.title || b.url || b.summary || '—'}</div><div class="p">${b.url || ''}</div></div></div>
     `).join('') : emptyState('Browser', 'Nothing captured yet.');
   } catch(e){ $('subBody').innerHTML = emptyState('Browser', 'Nothing captured yet.'); }
 }
@@ -1381,8 +1416,13 @@ const SOCIAL_LOGOS = {
 
 async function loadSocial(deviceId, pkg, label, logoKey){
   try {
-    const data = await api(`/api/devices/${deviceId}/messages`);
-    const filtered = data.filter(x => (x.package || '').toLowerCase().includes(pkg));
+    const msgs = await api(`/api/devices/${deviceId}/messages`).catch(() => []);
+    const notifs = await api(`/api/devices/${deviceId}/notifications`).catch(() => []);
+    const data = [...(Array.isArray(msgs) ? msgs : []), ...(Array.isArray(notifs) ? notifs : [])];
+    const filtered = data.filter(x => {
+      const appStr = String(x.package || x.app || x.pkg || '').toLowerCase();
+      return appStr.includes(pkg);
+    });
     const body = $('subBody'); body.innerHTML = '';
     if(filtered.length === 0){
       const logo = SOCIAL_LOGOS[logoKey];
@@ -1395,9 +1435,11 @@ async function loadSocial(deviceId, pkg, label, logoKey){
       return;
     }
     filtered.forEach(m => {
+      const sender = m.sender || m.title || 'Unknown';
+      const preview = m.body || m.text || m.summary || '';
       const row = document.createElement('div'); row.className = 'contact-row';
-      row.innerHTML = `<div class="contact-avatar">${(m.sender || '?').slice(0,1).toUpperCase()}</div>
-        <div class="contact-info"><div class="n">${m.sender || 'Unknown'}</div><div class="p">${(m.body || '').slice(0,80)}</div></div>`;
+      row.innerHTML = `<div class="contact-avatar">${sender.slice(0,1).toUpperCase()}</div>
+        <div class="contact-info"><div class="n">${sender}</div><div class="p">${preview.slice(0,80)}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('No ' + label + ' Data Yet', 'Data is captured when ' + label + ' is used on the device.'); }
@@ -1436,10 +1478,11 @@ async function loadGeo(deviceId){
     const body = $('subBody'); body.innerHTML = '';
     if(!data || data.length === 0){ body.innerHTML = emptyState('Geofencing Alerts', 'No geofencing alerts'); return; }
     data.slice(0, 50).forEach(l => {
+      const rowLng = l.lng != null ? l.lng : (l.lon || 0);
       const row = document.createElement('div'); row.className = 'contact-row';
       row.innerHTML = `<div class="contact-avatar">📍</div>
-        <div class="contact-info"><div class="n">${(l.lat || 0).toFixed(5)}, ${(l.lng || 0).toFixed(5)}</div>
-        <div class="p">±${Math.round(l.accuracy || 0)}m · ${(l.ts || '').slice(0,16)}</div></div>`;
+        <div class="contact-info"><div class="n">${(l.lat || 0).toFixed(5)}, ${Number(rowLng).toFixed(5)}</div>
+        <div class="p">±${Math.round(l.accuracy || 0)}m · ${String(l.ts || '').slice(0,16)}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('Geofencing Alerts', 'No geofencing alerts'); }
