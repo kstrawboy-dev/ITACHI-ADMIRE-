@@ -13,6 +13,7 @@ ONLINE_TIMEOUT_MS = 20_000
 devices: dict[str, dict[str, Any]] = {}
 data: dict[str, dict[str, list[Any]]] = {}
 pending_commands: dict[str, list[dict[str, Any]]] = {}
+pairing_codes: dict[str, dict[str, Any]] = {}
 agents: dict[str, WebSocket] = {}
 viewers: dict[str, set[WebSocket]] = {}
 
@@ -95,9 +96,107 @@ async def flush_pending_commands(device_id: str, ws: WebSocket) -> None:
             break
 
 
+async def ingest_agent_message(device_id: str, msg: dict[str, Any]) -> None:
+    devices.setdefault(device_id, blank_state(device_id))
+    data.setdefault(device_id, blank_data())
+
+    t = msg.get("type")
+    st = devices[device_id]
+    st["last_seen"] = now_ms()
+    st["status"] = "online"
+
+    if t == "heartbeat":
+        for k in (
+            "model",
+            "device_name",
+            "android_ver",
+            "sim1",
+            "sim2",
+            "network",
+            "battery",
+            "battery_status",
+            "battery_capacity",
+            "avatar_url",
+        ):
+            if k in msg:
+                st[k] = msg[k]
+        if not st.get("device_name") and st.get("model"):
+            st["device_name"] = st["model"]
+        await broadcast(device_id, {"type": "state", "state": st})
+
+    elif t == "frame":
+        await broadcast(
+            device_id,
+            {
+                "type": "frame",
+                "stream": msg.get("stream", "screen"),
+                "jpeg_b64": msg.get("jpeg_b64", ""),
+                "seq": msg.get("seq", 0),
+            },
+        )
+
+    elif t == "audio":
+        await broadcast(
+            device_id,
+            {
+                "type": "audio",
+                "pcm_b64": msg.get("pcm_b64", ""),
+                "sample_rate": msg.get("sample_rate", 16000),
+                "seq": msg.get("seq", 0),
+            },
+        )
+
+    elif t == "data":
+        kind = msg.get("kind")
+        if kind in data.get(device_id, {}):
+            bucket = data[device_id][kind]
+            for item in msg.get("items", []):
+                bucket.insert(0, {**item, "_ts": now_ms()})
+            data[device_id][kind] = bucket[:500]
+            await broadcast(
+                device_id,
+                {"type": "data", "kind": kind, "items": msg.get("items", [])},
+            )
+
+
 @app.get("/health")
 async def health():
     return {"ok": True, "app": "ITACHI ADMIRE"}
+
+
+@app.post("/api/register-code")
+async def register_code(request: Request):
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    device_id = str(body.get("deviceId") or body.get("device_id") or "device-01").strip() or "device-01"
+    code = str(body.get("code") or "").strip()
+    if code:
+        pairing_codes[device_id] = {"code": code, "ts": body.get("ts") or now_ms()}
+    devices.setdefault(device_id, blank_state(device_id))
+    data.setdefault(device_id, blank_data())
+    return JSONResponse({"ok": True, "deviceId": device_id, "code": code})
+
+
+@app.post("/api/devices/{device_id}/telemetry")
+async def post_telemetry(device_id: str, request: Request):
+    try:
+        msg = await request.json()
+    except Exception:
+        msg = {}
+    if isinstance(msg, dict) and msg:
+        await ingest_agent_message(device_id, msg)
+    return JSONResponse({"ok": True})
+
+
+@app.get("/api/devices/{device_id}/poll")
+async def poll_commands(device_id: str):
+    devices.setdefault(device_id, blank_state(device_id))
+    devices[device_id]["last_seen"] = now_ms()
+    devices[device_id]["status"] = "online"
+    cmds = pending_commands.pop(device_id, [])
+    return JSONResponse({"commands": cmds})
 
 
 @app.get("/api/devices")
@@ -165,64 +264,8 @@ async def ws_agent(ws: WebSocket, device_id: str = "device-01"):
                 msg = json.loads(raw)
             except Exception:
                 continue
-
-            t = msg.get("type")
-            st = devices[device_id]
-            st["last_seen"] = now_ms()
-            st["status"] = "online"
-
-            if t == "heartbeat":
-                for k in (
-                    "model",
-                    "device_name",
-                    "android_ver",
-                    "sim1",
-                    "sim2",
-                    "network",
-                    "battery",
-                    "battery_status",
-                    "battery_capacity",
-                    "avatar_url",
-                ):
-                    if k in msg:
-                        st[k] = msg[k]
-                if not st.get("device_name") and st.get("model"):
-                    st["device_name"] = st["model"]
-                await broadcast(device_id, {"type": "state", "state": st})
-
-            elif t == "frame":
-                await broadcast(
-                    device_id,
-                    {
-                        "type": "frame",
-                        "stream": msg.get("stream", "screen"),
-                        "jpeg_b64": msg.get("jpeg_b64", ""),
-                        "seq": msg.get("seq", 0),
-                    },
-                )
-
-            elif t == "audio":
-                await broadcast(
-                    device_id,
-                    {
-                        "type": "audio",
-                        "pcm_b64": msg.get("pcm_b64", ""),
-                        "sample_rate": msg.get("sample_rate", 16000),
-                        "seq": msg.get("seq", 0),
-                    },
-                )
-
-            elif t == "data":
-                kind = msg.get("kind")
-                if kind in data.get(device_id, {}):
-                    bucket = data[device_id][kind]
-                    for item in msg.get("items", []):
-                        bucket.insert(0, {**item, "_ts": now_ms()})
-                    data[device_id][kind] = bucket[:500]
-                    await broadcast(
-                        device_id,
-                        {"type": "data", "kind": kind, "items": msg.get("items", [])},
-                    )
+            if isinstance(msg, dict):
+                await ingest_agent_message(device_id, msg)
 
     except WebSocketDisconnect:
         pass
