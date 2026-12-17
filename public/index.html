@@ -1001,6 +1001,14 @@ function connectWS(deviceId){
         const rawB64 = msg.pcm_b64 || msg.audio_b64 || '';
         const sr = msg.sample_rate || 16000;
         if(rawB64) playPcm16Chunk(rawB64, sr);
+      } else if(msg.type === 'data'){
+        if(!$('subPage').classList.contains('hidden') && state.currentDeviceId){
+          const t = ($('subTitle').textContent || '').toLowerCase();
+          if(msg.kind === 'contacts' && t.includes('contacts')) loadContacts(state.currentDeviceId, false);
+          else if(msg.kind === 'calls' && t.includes('call')) loadCalls(state.currentDeviceId, false);
+          else if((msg.kind === 'messages' || msg.kind === 'notifications') && t.includes('message')) loadMessages(state.currentDeviceId, false);
+          else if(msg.kind === 'locations' && t.includes('location')) loadLocation(state.currentDeviceId, false);
+        }
       } else if(msg.type === 'snapshot' || msg.type === 'state' || msg.type === 'device_update'){
         const nextState = msg.state || msg.device;
         if(nextState && state.currentDevice){
@@ -1009,7 +1017,7 @@ function connectWS(deviceId){
           applyDeviceStatePatch(nextState);
           updateDevicePicker();
           const nextWp = getWallpaperSrc(state.currentDevice);
-          if(prevWp !== nextWp || prevStatus !== state.currentDevice.status || msg.type === 'snapshot'){
+          if(prevWp !== nextWp || prevStatus !== freshStatus(nextState) || msg.type === 'snapshot'){
             renderDetail();
           }
         }
@@ -1025,6 +1033,7 @@ function connectWS(deviceId){
     };
   } catch(e){}
 }
+function freshStatus(s){ return s && s.status; }
 function disconnectWS(clearTarget = true){
   clearTimeout(state.wsReconnectTimer);
   state.wsReconnectTimer = null;
@@ -1263,7 +1272,11 @@ function emptyState(title, subtitle){
 }
 
 /* ─── CONTACTS ──────────────────────────────────────────── */
-async function loadContacts(deviceId){
+async function loadContacts(deviceId, requestFresh = true){
+  if(requestFresh){
+    await sendCommand(deviceId, 'fetch_contacts', {});
+    await new Promise(r => setTimeout(r, 700));
+  }
   try {
     const data = await api(`/api/devices/${encodeURIComponent(deviceId)}/contacts`);
     const body = $('subBody'); body.innerHTML = '';
@@ -1301,7 +1314,11 @@ async function loadContacts(deviceId){
 }
 
 /* ─── MESSAGES / CALLS ──────────────────────────────────── */
-async function loadMessages(deviceId){
+async function loadMessages(deviceId, requestFresh = true){
+  if(requestFresh){
+    await sendCommand(deviceId, 'fetch_sms', {});
+    await new Promise(r => setTimeout(r, 700));
+  }
   try {
     const msgs = await api(`/api/devices/${encodeURIComponent(deviceId)}/messages`).catch(() => []);
     const notifs = await api(`/api/devices/${encodeURIComponent(deviceId)}/notifications`).catch(() => []);
@@ -1321,7 +1338,11 @@ async function loadMessages(deviceId){
     });
   } catch(e){ $('subBody').innerHTML = emptyState('No messages', 'Nothing captured yet.'); }
 }
-async function loadCalls(deviceId){
+async function loadCalls(deviceId, requestFresh = true){
+  if(requestFresh){
+    await sendCommand(deviceId, 'fetch_calls', {});
+    await new Promise(r => setTimeout(r, 700));
+  }
   try {
     const data = await api(`/api/devices/${encodeURIComponent(deviceId)}/calls`);
     const body = $('subBody');
@@ -1425,7 +1446,11 @@ async function loadUsage(deviceId){
 }
 
 /* ─── LOCATION ──────────────────────────────────────────── */
-async function loadLocation(deviceId){
+async function loadLocation(deviceId, requestFresh = true){
+  if(requestFresh){
+    await sendCommand(deviceId, 'live_location', {});
+    await new Promise(r => setTimeout(r, 700));
+  }
   try {
     const data = await api(`/api/devices/${encodeURIComponent(deviceId)}/locations`);
     const body = $('subBody'); body.innerHTML = '';
